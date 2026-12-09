@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play Fidan's Library of Me resume: visit five stations to read about her education, skills, projects, activities, and contact.">
+  <meta name="theme-color" content="#F1EDE2">
+  <title>The Night Shift at the Library of Me — Fidan</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script src="js/nav.js" defer></script>
+  <script defer src="js/game/world.js"></script>
+  <script defer src="js/game/ui.js"></script>
+  <script defer src="js/game/engine.js"></script>
+</head>
+<body class="game-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Fidan Allahverdiyeva — home">FA<span> / </span>FIELD NOTES</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="game.html" aria-current="page">Game resume</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page-wrap">
+    <header class="game-heading">
+      <div>
+        <p class="eyebrow"><span class="stamp-mark">AFTER HOURS</span> INTERACTIVE RESUME</p>
+        <h1>The Night Shift at the Library of Me</h1>
+        <p>Walk the room, visit each station, and collect five stamps. The library closes when the last one is in your notebook.</p>
+      </div>
+      <a class="skip-game-link" href="#read-resume">Skip the game: read it as a normal page</a>
+    </header>
+
+    <section class="game-shell" aria-label="Playable resume">
+      <div class="game-tools">
+        <p class="stamp-counter" aria-live="polite"><span>STAMP COUNT</span><strong id="stamp-count">0/5</strong></p>
+        <p id="game-status" class="game-status" role="status">Use arrow keys or WASD to walk. Stand beside a station and press E.</p>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
+      </div>
+
+      <div class="game-screen-wrap">
+        <canvas id="game-canvas" width="320" height="208" aria-label="Pixel-art library room. Walk to a station and press E to open it.">Interactive room map. The same resume is available below.</canvas>
+      </div>
+
+      <div class="game-controls">
+        <div class="dpad" role="group" aria-label="Movement controls">
+          <button type="button" class="dpad-up" data-move="up" aria-label="Walk up">↑</button>
+          <button type="button" class="dpad-left" data-move="left" aria-label="Walk left">←</button>
+          <button type="button" class="dpad-center" disabled aria-hidden="true">•</button>
+          <button type="button" class="dpad-right" data-move="right" aria-label="Walk right">→</button>
+          <button type="button" class="dpad-down" data-move="down" aria-label="Walk down">↓</button>
+        </div>
+        <button id="interact-button" class="button button-ink interact-button" type="button">Read station [E]</button>
+        <p class="control-hint"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk <span>·</span> <kbd>E</kbd> to read</p>
+        <p class="bonus-hint">A tucked-away note is waiting near the east wall.</p>
+      </div>
+      <noscript><p class="noscript-note">The game needs JavaScript. The same resume is available in the plain page below.</p></noscript>
+    </section>
+
+    <dialog id="station-dialog" class="station-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close station">Close [Esc]</button></form>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <section id="read-resume" class="plain-resume" aria-labelledby="plain-title">
+      <header class="plain-resume-heading">
+        <p class="eyebrow">ACCESSIBLE TEXT VERSION / SAME STATIONS, NO GAME REQUIRED</p>
+        <h2 id="plain-title">Fidan Allahverdiyeva</h2>
+        <p>First-year Computer Engineering student at ADA University, Baku. I hope to work in AI engineering.</p>
+      </header>
+      <div class="plain-resume-grid">
+        <article class="plain-station" id="read-education">
+          <p class="eyebrow">STAMP 01 / EDUCATION</p>
+          <h3>My route to ADA</h3>
+          <p>I graduated from School No. 72 and entered ADA University through the DIM exam with a score of 660.1. I am a first-year Computer Engineering student.</p>
+        </article>
+        <article class="plain-station" id="read-skills">
+          <p class="eyebrow">STAMP 02 / TOOLBOX</p>
+          <h3>Skills</h3>
+          <ul><li>Programming</li><li>Web designing</li><li>Debugging</li><li>Troubleshooting</li><li>Collaborating</li></ul>
+        </article>
+        <article class="plain-station plain-projects" id="read-projects">
+          <p class="eyebrow">STAMP 03 / BOOKSHELF</p>
+          <h3>Three books from class</h3>
+          <div class="plain-book">
+            <img src="assets/img/projects/project1-placeholder.svg" alt="Placeholder illustration for breadboard logic gates">
+            <div><h4>Logic Gates on a Breadboard</h4><p>I built AND, OR, and NOT gates using a breadboard, jumper wires, resistors, transistors, LEDs, and a power supply. When an LED stayed dark, I learned to check the connected rows and the transistor-as-switch setup.</p><a href="projects.html#project-1">Open the Project 1 write-up</a></div>
+          </div>
+          <div class="plain-book">
+            <img src="assets/img/projects/project2-placeholder.svg" alt="Placeholder illustration for the Hour of Code visit">
+            <div><h4>Hour of Code / Hour of AI</h4><p>We taught algorithm activities at Kalbajar District Full Secondary School No. 18. When students got stuck, working through examples together helped more than definitions alone.</p><a href="projects.html#project-2">Open the Hour of Code write-up</a></div>
+          </div>
+          <div class="plain-book">
+            <img src="assets/img/projects/project3-placeholder.svg" alt="Placeholder illustration for the LEGO Mindstorms robot">
+            <div><h4>Line-Following Robot</h4><p>Our team of 19 programmed and tested a LEGO Mindstorms EV3. The move blocks drifted, lab time was limited, and I tested the robot and edited the video.</p><a href="projects.html#project-3">Open the Robotics write-up</a></div>
+          </div>
+        </article>
+        <article class="plain-station" id="read-activities">
+          <p class="eyebrow">STAMP 04 / NOTICEBOARD</p>
+          <h3>Clubs and activities</h3>
+          <ul><li>AI Club: events and workshops.</li><li>Math Club: solving problems with other members.</li><li>Cinema Club: film discussions and activities such as <em>Soul</em>.</li><li>Volunteer at ADA University.</li></ul>
+          <!-- TODO: ask Fidan what her volunteer role involves. -->
+        </article>
+        <article class="plain-station" id="read-contact">
+          <p class="eyebrow">STAMP 05 / TELEPHONE</p>
+          <h3>Contact</h3>
+          <p>Languages: Azerbaijani (native), English (B2), Russian (A2).</p>
+          <p>Future goal: AI engineering.</p>
+          <a class="email-link" data-email-link href="mailto:">Reveal my email</a>
+        </article>
+        <article class="plain-station plain-bonus" id="read-bonus">
+          <p class="eyebrow">TUCKED-AWAY NOTE</p>
+          <h3>A note I left</h3>
+          <p>I play Sudoku at Master's level. In our robotics project, we lost two of our three lab sessions and got most of the robot working in the last 15 minutes.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Fidan Allahverdiyeva <span class="footer-divider">/</span> SITE 1101</p>
+    <div class="footer-links">
+      <a class="email-link" data-email-link href="mailto:">Reveal my email</a>
+      <a class="github-link" href="https://github.com/Fidan1603/fidan2009.github.io" aria-label="Open Fidan's GitHub portfolio repository">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.51-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.97.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.02.76 2.06v3.12c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
