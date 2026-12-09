@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Placeholder illustration for Hour of Code teaching visit</title>
+  <rect width="640" height="480" fill="#F1EDE2"/>
+  <path d="M0 40h640M0 80h640M0 120h640M0 160h640M0 200h640M0 240h640M0 280h640M0 320h640M0 360h640M0 400h640M0 440h640" stroke="#15130F" stroke-opacity=".1"/>
+  <rect x="110" y="90" width="420" height="250" fill="#15130F"/>
+  <rect x="125" y="105" width="390" height="220" fill="#14594F"/>
+  <path d="M180 190h72v-36h72v72h72" fill="none" stroke="#F1EDE2" stroke-width="12"/>
+  <path d="M180 260h72v36h72v-72h72" fill="none" stroke="#D9A520" stroke-width="12"/>
+  <circle cx="180" cy="190" r="14" fill="#E4472B"/>
+  <circle cx="396" cy="226" r="14" fill="#E4472B"/>
+  <path d="M275 340h90v42h-90zM230 382h180" fill="#15130F"/>
+  <text x="320" y="435" fill="#15130F" font-family="monospace" font-size="26" font-weight="700" text-anchor="middle">ADD HOUR OF CODE PHOTO</text>
+</svg>
