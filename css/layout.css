@@ -13,18 +13,19 @@
   width: min(100% - 2rem, 1280px);
   min-height: 76px;
   margin-inline: auto;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--burgundy);
+  background: var(--surface);
 }
 
 .wordmark {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 900;
   text-decoration: none;
   letter-spacing: 0.04em;
 }
 
 .wordmark span {
-  color: var(--ink);
+  color: var(--text);
 }
 
 .primary-nav {
@@ -34,15 +35,18 @@
 }
 
 .primary-nav a {
-  color: var(--ink);
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .primary-nav a[aria-current="page"] {
+  padding: 0.25rem 0.45rem;
+  color: var(--highlight);
+  background: var(--background);
   text-decoration: underline;
-  text-decoration-color: var(--vermilion);
+  text-decoration-color: var(--highlight);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.45em;
 }
@@ -58,8 +62,9 @@
   gap: 1rem;
   width: min(100% - 2rem, 1280px);
   margin: 4rem auto 0;
-  padding: 1.2rem 0 1.5rem;
-  border-top: 2px solid var(--ink);
+  padding: 1.2rem 1rem 1.5rem;
+  border-top: 2px solid var(--burgundy);
+  background: var(--surface);
   font-size: 0.85rem;
 }
 
@@ -69,7 +74,7 @@
 
 .footer-divider {
   padding-inline: 0.35rem;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .footer-links {
@@ -87,7 +92,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--ink);
+  color: var(--text);
   font-weight: 700;
 }
 
@@ -104,9 +109,9 @@
   .nav-toggle {
     display: inline-block;
     padding: 0.4rem 0.7rem;
-    border: 2px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
-    background: var(--paper);
+    border: 2px solid var(--burgundy);
+    box-shadow: 3px 3px 0 var(--burgundy);
+    background: var(--surface);
     font-weight: 700;
   }
 
@@ -120,9 +125,9 @@
     flex-direction: column;
     gap: 0;
     padding: 0.4rem 0.9rem;
-    border: 2px solid var(--ink);
-    background: var(--paper);
-    box-shadow: 4px 4px 0 var(--ink);
+    border: 2px solid var(--burgundy);
+    background: var(--surface);
+    box-shadow: 4px 4px 0 var(--burgundy);
   }
 
   .primary-nav.is-open {

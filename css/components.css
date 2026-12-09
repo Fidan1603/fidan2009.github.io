@@ -9,9 +9,9 @@
 .stamp-mark {
   display: inline-block;
   padding: 0.25rem 0.45rem;
-  border: 2px solid var(--vermilion);
-  color: var(--ink);
-  transform: rotate(-1deg);
+  border: 2px solid var(--burgundy);
+  color: var(--text);
+  background: var(--burgundy);
 }
 
 .button {
@@ -20,45 +20,45 @@
   justify-content: center;
   min-height: 48px;
   padding: 0.65rem 0.9rem;
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 2px solid var(--burgundy);
+  box-shadow: 4px 4px 0 var(--burgundy);
   font-weight: 800;
   text-align: center;
   text-decoration: none;
 }
 
 .button-ink {
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--text);
+  background: var(--burgundy);
 }
 
 .button-ink:hover {
-  color: var(--ink);
-  background: var(--mustard);
+  color: var(--text);
+  background: var(--burgundy);
 }
 
 .button-outline {
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--text);
+  background: var(--surface);
 }
 
 .button-outline:hover {
-  color: var(--ink);
-  background: var(--mustard);
+  color: var(--text);
+  background: var(--burgundy);
 }
 
 .text-link {
   display: inline-block;
   padding: 0.25rem 0;
-  border-bottom: 2px solid currentColor;
+  border-bottom: 2px solid var(--highlight);
   font-weight: 800;
 }
 
 .annotation {
   max-width: 34ch;
   padding-left: 0.8rem;
-  border-left: 3px solid var(--vermilion);
-  color: var(--teal);
+  border-left: 3px solid var(--burgundy);
+  color: var(--text);
   font-size: 0.9rem;
 }
 
@@ -66,9 +66,9 @@
 .image-index {
   display: inline-block;
   padding: 0.2rem 0.4rem;
-  border: 2px solid var(--ink);
-  color: var(--ink);
-  background: var(--mustard);
+  border: 2px solid var(--burgundy);
+  color: var(--text);
+  background: var(--burgundy);
   font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -78,9 +78,9 @@ kbd {
   min-width: 1.6em;
   display: inline-block;
   padding: 0.05rem 0.25rem;
-  border: 1px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  background: var(--paper);
+  border: 1px solid var(--burgundy);
+  box-shadow: 2px 2px 0 var(--burgundy);
+  background: var(--surface);
   font: inherit;
   font-size: 0.8rem;
   text-align: center;

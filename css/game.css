@@ -22,10 +22,10 @@
 .skip-game-link {
   flex: 0 0 225px;
   padding: 0.65rem;
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  color: var(--ink);
-  background: var(--mustard);
+  border: 2px solid var(--burgundy);
+  box-shadow: 4px 4px 0 var(--burgundy);
+  color: var(--text);
+  background: var(--burgundy);
   font-weight: 800;
 }
 
@@ -35,9 +35,9 @@
   gap: 1rem;
   align-items: start;
   padding: 1rem;
-  border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--teal);
-  background: var(--paper);
+  border: 3px solid var(--burgundy);
+  box-shadow: 8px 8px 0 var(--burgundy);
+  background: var(--surface);
 }
 
 .game-tools {
@@ -64,9 +64,10 @@
   display: inline-block;
   min-width: 3.7rem;
   padding: 0.15rem 0.35rem;
-  border: 2px solid var(--ink);
-  background: var(--mustard);
-  font-family: var(--pixel);
+  border: 2px solid var(--burgundy);
+  color: var(--text);
+  background: var(--burgundy);
+  font-family: var(--sans);
   font-size: 0.8rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -84,23 +85,23 @@
 
 .sound-toggle {
   padding: 0.35rem 0.6rem;
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  background: var(--paper);
+  border: 2px solid var(--burgundy);
+  box-shadow: 3px 3px 0 var(--burgundy);
+  background: var(--surface);
   font-size: 0.8rem;
   font-weight: 800;
   cursor: pointer;
 }
 
 .sound-toggle[aria-pressed="true"] {
-  background: var(--mustard);
+  background: var(--burgundy);
 }
 
 .game-screen-wrap {
   grid-column: 1;
   overflow: hidden;
-  border: 3px solid var(--ink);
-  background: var(--teal);
+  border: 3px solid var(--burgundy);
+  background: var(--burgundy);
 }
 
 #game-canvas {
@@ -127,18 +128,16 @@
 }
 
 .dpad button {
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  background: var(--paper);
+  border: 2px solid var(--burgundy);
+  box-shadow: 3px 3px 0 var(--burgundy);
+  background: var(--surface);
   font-weight: 900;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .dpad button:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
-  background: var(--mustard);
+  background: var(--burgundy);
 }
 
 .dpad-up { grid-area: 1 / 2; }
@@ -148,7 +147,7 @@
 .dpad-down { grid-area: 3 / 2; }
 
 .dpad-center:disabled {
-  background: var(--teal);
+  background: var(--burgundy);
 }
 
 .interact-button {
@@ -167,7 +166,7 @@
 }
 
 .bonus-hint {
-  color: var(--teal);
+  color: var(--text);
   font-weight: 800;
 }
 
@@ -175,7 +174,7 @@
   grid-column: 1 / -1;
   margin: 0;
   padding: 0.7rem;
-  border: 2px solid var(--vermilion);
+  border: 2px solid var(--burgundy);
 }
 
 .station-dialog {
@@ -183,14 +182,14 @@
   max-height: min(85vh, 760px);
   overflow-y: auto;
   padding: 1.2rem;
-  border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--vermilion);
-  color: var(--ink);
-  background: var(--paper);
+  border: 3px solid var(--burgundy);
+  box-shadow: 8px 8px 0 var(--burgundy);
+  color: var(--text);
+  background: var(--surface);
 }
 
 .station-dialog::backdrop {
-  background: rgba(21, 19, 15, 0.65);
+  background: var(--background);
 }
 
 .dialog-close-row {
@@ -200,14 +199,15 @@
 
 .dialog-close {
   padding: 0.3rem 0.5rem;
-  border: 2px solid var(--ink);
-  background: var(--mustard);
+  border: 2px solid var(--burgundy);
+  color: var(--text);
+  background: var(--burgundy);
   font-weight: 800;
   cursor: pointer;
 }
 
 .dialog-content h2 {
-  font-family: var(--mono);
+  font-family: var(--serif);
   font-size: 1.3rem;
   letter-spacing: 0;
   text-transform: none;
@@ -216,11 +216,10 @@
 .dialog-content .dialog-stamp {
   display: inline-block;
   padding: 0.2rem 0.45rem;
-  border: 2px solid var(--teal);
-  color: var(--teal);
+  border: 2px solid var(--burgundy);
+  color: var(--text);
   font-size: 0.75rem;
   font-weight: 900;
-  transform: rotate(-2deg);
 }
 
 .dialog-projects {
@@ -233,13 +232,13 @@
   grid-template-columns: 110px minmax(0, 1fr);
   gap: 1rem;
   padding-top: 0.8rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--burgundy);
 }
 
 .dialog-project img {
   width: 110px;
   aspect-ratio: 4 / 3;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--burgundy);
   object-fit: cover;
 }
 
@@ -254,12 +253,12 @@
 
 .certificate {
   padding: 1.2rem;
-  border: 3px double var(--teal);
+  border: 3px double var(--burgundy);
   text-align: center;
 }
 
 .certificate h2 {
-  font-family: var(--pixel);
+  font-family: var(--serif);
   font-size: 1rem;
   letter-spacing: -0.06em;
 }
@@ -280,7 +279,7 @@
 .plain-resume {
   margin-top: 5rem;
   padding-top: 2rem;
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--burgundy);
 }
 
 .plain-resume-heading {
@@ -301,9 +300,9 @@
 
 .plain-station {
   padding: 1.1rem;
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  background: var(--paper);
+  border: 2px solid var(--burgundy);
+  box-shadow: 4px 4px 0 var(--burgundy);
+  background: var(--surface);
 }
 
 .plain-station h3 {
@@ -312,7 +311,7 @@
 
 .plain-projects {
   grid-row: span 2;
-  border-top: 8px solid var(--vermilion);
+  border-top: 8px solid var(--burgundy);
 }
 
 .plain-book {
@@ -320,13 +319,13 @@
   grid-template-columns: 105px minmax(0, 1fr);
   gap: 0.8rem;
   padding: 0.85rem 0;
-  border-top: 1px dotted var(--ink);
+  border-top: 1px solid var(--burgundy);
 }
 
 .plain-book img {
   width: 105px;
   aspect-ratio: 4 / 3;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--burgundy);
   object-fit: cover;
 }
 
@@ -346,7 +345,7 @@
 }
 
 .plain-bonus {
-  border-left: 8px solid var(--mustard);
+  border-left: 8px solid var(--burgundy);
 }
 
 @keyframes stamp-flip {
