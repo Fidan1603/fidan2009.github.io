@@ -2,6 +2,8 @@
 
 A static, personal portfolio for SITE 1101 (Principles of Information Systems). It is built with HTML, CSS, and vanilla JavaScript; there is no framework, build step, or server-side code. Pages use relative paths so the site can be hosted from the repository root or a subfolder.
 
+The visual theme uses a flat `#16090F` background, `#30101E` surfaces, `#82293F` burgundy, `#B56A7D` highlights, and `#F4DCE3` text. Headings use self-hosted Newsreader; body copy and controls use self-hosted DM Sans, both under the SIL Open Font License.
+
 ## Run it
 
 Open `index.html` directly in a browser, or serve this folder with any static file server. The game uses classic scripts rather than JavaScript modules so its controls also work from a `file://` URL. The fonts and graphics are stored locally.
@@ -52,7 +54,7 @@ The supplied project screenshots and profile portrait have not been added yet. F
 ## Credits and AI use
 
 - Pixel illustrations, favicon, page layout, and game sprites were made for this portfolio.
-- The heading font is Press Start 2P (copyright The Press Start 2P Project Authors) and the body font is IBM Plex Mono (copyright IBM Corp.); both are distributed under the SIL Open Font License. Font files and license notices are self-hosted in `assets/fonts/`.
+- Newsreader (copyright The Newsreader Project Authors) and DM Sans (copyright The DM Sans Project Authors) are distributed under the SIL Open Font License. Font files and license notices are self-hosted in `assets/fonts/`.
 - No stock photos, external runtime libraries, or external image assets are used. The robotics video link is hosted on YouTube by the user.
 - AI assistance was used to scaffold and implement the site. Fidan supplied the biography and project facts; verify all personal details and replace the image/CV placeholders before publishing.
 
