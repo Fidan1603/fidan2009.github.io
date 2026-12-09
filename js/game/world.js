@@ -30,11 +30,19 @@
   function drawFloor(context, x, y) {
     context.fillStyle = palette.surface;
     context.fillRect(x * TILE, y * TILE, TILE, TILE);
+    if ((x + y) % 2 === 0) {
+      context.fillStyle = palette.background;
+      context.fillRect(x * TILE, y * TILE, TILE, TILE);
+    }
+    context.fillStyle = palette.background;
+    context.fillRect(x * TILE, y * TILE, TILE, 1);
   }
 
   function drawWall(context, x, y) {
-    context.fillStyle = palette.orange;
+    context.fillStyle = palette.background;
     context.fillRect(x * TILE, y * TILE, TILE, TILE);
+    context.fillStyle = palette.sage;
+    context.fillRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 5);
   }
 
   function drawFurniture(context, station) {
@@ -94,6 +102,13 @@
         }
       }
     }
+
+    context.fillStyle = palette.background;
+    context.fillRect(6 * TILE, 1 * TILE, 4 * TILE, 1);
+    context.fillRect(12 * TILE, 1 * TILE, 4 * TILE, 1);
+    context.fillStyle = palette.sage;
+    context.fillRect(1 * TILE, 6 * TILE, 1, 4 * TILE);
+    context.fillRect(18 * TILE, 5 * TILE, 1, 5 * TILE);
 
     stations.forEach((station) => {
       drawFurniture(context, station);
