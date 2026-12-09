@@ -6,15 +6,20 @@
 .site-header {
   position: relative;
   z-index: 5;
+  width: 100%;
+  border-bottom: 2px solid var(--burnt-orange);
+  background: var(--surface);
+}
+
+.site-header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  width: min(100% - 2rem, 1280px);
-  min-height: 76px;
+  width: min(100% - 2rem, 1120px);
+  min-height: 74px;
   margin-inline: auto;
-  border-bottom: 2px solid var(--burnt-orange);
-  background: var(--surface);
 }
 
 .wordmark {
@@ -25,7 +30,7 @@
 }
 
 .wordmark span {
-  color: var(--text);
+  color: var(--sage);
 }
 
 .primary-nav {
@@ -42,9 +47,8 @@
 }
 
 .primary-nav a[aria-current="page"] {
-  padding: 0.25rem 0.45rem;
+  padding-bottom: 0.25rem;
   color: var(--sage);
-  background: var(--background);
   text-decoration: underline;
   text-decoration-color: var(--sage);
   text-decoration-thickness: 3px;
@@ -56,16 +60,21 @@
 }
 
 .site-footer {
+  width: 100%;
+  margin: 4rem 0 0;
+  border-top: 2px solid var(--burnt-orange);
+  background: var(--surface);
+  font-size: 0.85rem;
+}
+
+.site-footer-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  width: min(100% - 2rem, 1280px);
-  margin: 4rem auto 0;
-  padding: 1.2rem 1rem 1.5rem;
-  border-top: 2px solid var(--burnt-orange);
-  background: var(--surface);
-  font-size: 0.85rem;
+  width: min(100% - 2rem, 1120px);
+  margin-inline: auto;
+  padding: 1.2rem 0 1.5rem;
 }
 
 .site-footer p {
@@ -92,7 +101,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--text);
+  color: var(--sage);
   font-weight: 700;
 }
 
@@ -102,8 +111,8 @@
 }
 
 @media (max-width: 680px) {
-  .site-header {
-    min-height: 64px;
+  .site-header-inner {
+    min-height: 62px;
   }
 
   .nav-toggle {
@@ -124,7 +133,8 @@
     align-items: stretch;
     flex-direction: column;
     gap: 0;
-    padding: 0.4rem 0.9rem;
+    width: 100%;
+    padding: 0.4rem 1rem;
     border: 2px solid var(--burnt-orange);
     background: var(--surface);
     box-shadow: 4px 4px 0 var(--burnt-orange);
@@ -138,9 +148,12 @@
     padding: 0.65rem 0;
   }
 
-  .site-footer {
+  .site-footer-inner {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .site-footer {
     margin-top: 3rem;
   }
 }
