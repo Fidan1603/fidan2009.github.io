@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
   <title id="title">Placeholder illustration for Hour of Code teaching visit</title>
-  <rect width="640" height="480" fill="#30101E"/>
-  <rect x="110" y="90" width="420" height="250" fill="#16090F"/>
-  <rect x="125" y="105" width="390" height="220" fill="#82293F"/>
-  <path d="M180 190h72v-36h72v72h72" fill="none" stroke="#F4DCE3" stroke-width="12"/>
-  <path d="M180 260h72v36h72v-72h72" fill="none" stroke="#B56A7D" stroke-width="12"/>
-  <circle cx="180" cy="190" r="14" fill="#F4DCE3"/>
-  <circle cx="396" cy="226" r="14" fill="#F4DCE3"/>
-  <path d="M275 340h90v42h-90zM230 382h180" fill="#16090F"/>
-  <text x="320" y="435" fill="#F4DCE3" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">ADD HOUR OF CODE PHOTO</text>
+  <rect width="640" height="480" fill="#3A230A"/>
+  <rect x="110" y="90" width="420" height="250" fill="#26160A"/>
+  <rect x="125" y="105" width="390" height="220" fill="#A4530C"/>
+  <path d="M180 190h72v-36h72v72h72" fill="none" stroke="#EEE9C1" stroke-width="12"/>
+  <path d="M180 260h72v36h72v-72h72" fill="none" stroke="#8DA28C" stroke-width="12"/>
+  <circle cx="180" cy="190" r="14" fill="#EEE9C1"/>
+  <circle cx="396" cy="226" r="14" fill="#EEE9C1"/>
+  <path d="M275 340h90v42h-90zM230 382h180" fill="#26160A"/>
+  <text x="320" y="435" fill="#EEE9C1" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">ADD HOUR OF CODE PHOTO</text>
 </svg>

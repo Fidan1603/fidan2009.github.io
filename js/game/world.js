@@ -6,16 +6,16 @@
   const palette = {
     background: styles.getPropertyValue("--background").trim(),
     surface: styles.getPropertyValue("--surface").trim(),
-    burgundy: styles.getPropertyValue("--burgundy").trim(),
-    highlight: styles.getPropertyValue("--highlight").trim(),
+    orange: styles.getPropertyValue("--burnt-orange").trim(),
+    sage: styles.getPropertyValue("--sage").trim(),
     text: styles.getPropertyValue("--text").trim()
   };
   const stations = [
-    { id: "education", label: "Desk / Education", x: 3, y: 3, color: palette.burgundy },
-    { id: "skills", label: "Toolbox / Skills", x: 8, y: 3, color: palette.highlight },
-    { id: "projects", label: "Bookshelf / Projects", x: 14, y: 3, color: palette.burgundy },
-    { id: "activities", label: "Noticeboard / Activities", x: 3, y: 8, color: palette.highlight },
-    { id: "contact", label: "Telephone / Contact", x: 13, y: 8, color: palette.burgundy }
+    { id: "education", label: "Desk / Education", x: 3, y: 3, color: palette.orange },
+    { id: "skills", label: "Toolbox / Skills", x: 8, y: 3, color: palette.sage },
+    { id: "projects", label: "Bookshelf / Projects", x: 14, y: 3, color: palette.orange },
+    { id: "activities", label: "Noticeboard / Activities", x: 3, y: 8, color: palette.sage },
+    { id: "contact", label: "Telephone / Contact", x: 13, y: 8, color: palette.orange }
   ];
   const bonusItem = { x: 17, y: 10 };
   const startingPosition = { x: 2, y: 10 };
@@ -33,7 +33,7 @@
   }
 
   function drawWall(context, x, y) {
-    context.fillStyle = palette.burgundy;
+    context.fillStyle = palette.orange;
     context.fillRect(x * TILE, y * TILE, TILE, TILE);
   }
 
@@ -48,7 +48,7 @@
     if (station.id === "education") {
       context.fillStyle = palette.text;
       context.fillRect(left + 3, top + 3, 10, 5);
-      context.fillStyle = palette.highlight;
+      context.fillStyle = palette.sage;
       context.fillRect(left + 7, top + 9, 3, 5);
     } else if (station.id === "skills") {
       context.fillStyle = palette.background;
@@ -62,14 +62,14 @@
       context.fillRect(left + 12, top + 2, 3, 12);
       context.fillStyle = palette.text;
       context.fillRect(left + 3, top + 4, 2, 6);
-      context.fillStyle = palette.highlight;
+      context.fillStyle = palette.sage;
       context.fillRect(left + 8, top + 4, 2, 6);
       context.fillStyle = palette.text;
       context.fillRect(left + 13, top + 4, 1, 6);
     } else if (station.id === "activities") {
       context.fillStyle = palette.text;
       context.fillRect(left + 3, top + 3, 10, 8);
-      context.fillStyle = palette.burgundy;
+      context.fillStyle = palette.orange;
       context.fillRect(left + 5, top + 5, 6, 2);
       context.fillStyle = palette.background;
       context.fillRect(left + 5, top + 8, 4, 1);
@@ -100,7 +100,7 @@
       if (stamps.has(station.id)) {
         context.fillStyle = palette.background;
         context.fillRect(station.x * TILE + 11, station.y * TILE - 7, 5, 5);
-        context.fillStyle = palette.highlight;
+        context.fillStyle = palette.sage;
         context.fillRect(station.x * TILE + 12, station.y * TILE - 6, 3, 3);
       }
     });
@@ -108,7 +108,7 @@
     if (!foundBonus) {
       context.fillStyle = palette.background;
       context.fillRect(bonusItem.x * TILE + 5, bonusItem.y * TILE + 5, 7, 7);
-      context.fillStyle = palette.highlight;
+      context.fillStyle = palette.sage;
       context.fillRect(bonusItem.x * TILE + 7, bonusItem.y * TILE + 7, 3, 3);
     }
 
@@ -116,12 +116,12 @@
     const py = player.y * TILE;
     context.fillStyle = palette.background;
     context.fillRect(px + 3, py + 2, 10, 12);
-    context.fillStyle = palette.highlight;
+    context.fillStyle = palette.sage;
     context.fillRect(px + 4, py + 2, 8, 4);
     context.fillStyle = palette.text;
     context.fillRect(px + 5, py + 7, 2, 2);
     context.fillRect(px + 9, py + 7, 2, 2);
-    context.fillStyle = palette.burgundy;
+    context.fillStyle = palette.orange;
     context.fillRect(px + 4, py + 10, 8, 4);
   }
 

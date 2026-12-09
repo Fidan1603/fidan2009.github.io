@@ -24,11 +24,11 @@
 
 :root {
   color-scheme: dark;
-  --background: #16090F;
-  --surface: #30101E;
-  --burgundy: #82293F;
-  --highlight: #B56A7D;
-  --text: #F4DCE3;
+  --background: #26160A;
+  --surface: #3A230A;
+  --burnt-orange: #A4530C;
+  --sage: #8DA28C;
+  --text: #EEE9C1;
   --serif: "Newsreader", Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
 }
@@ -52,21 +52,21 @@ body {
 }
 
 a {
-  color: var(--text);
+  color: var(--sage);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--highlight);
+  text-decoration-color: var(--sage);
 }
 
 a:hover {
   color: var(--text);
   text-decoration-thickness: 3px;
-  text-decoration-color: var(--highlight);
+  text-decoration-color: var(--sage);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--text);
+  outline: 3px solid var(--sage);
   outline-offset: 4px;
 }
 
@@ -114,8 +114,8 @@ h4 {
 }
 
 ::selection {
-  color: var(--text);
-  background: var(--burgundy);
+  color: var(--background);
+  background: var(--sage);
 }
 
 .skip-link {
@@ -125,9 +125,9 @@ h4 {
   left: 0.5rem;
   padding: 0.6rem 0.9rem;
   transform: translateY(-160%);
-  border: 2px solid var(--burgundy);
-  color: var(--text);
-  background: var(--burgundy);
+  border: 2px solid var(--burnt-orange);
+  color: var(--background);
+  background: var(--sage);
   font-weight: 700;
 }
 
