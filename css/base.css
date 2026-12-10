@@ -23,12 +23,11 @@
 }
 
 :root {
-  color-scheme: dark;
-  --background: #26160A;
-  --surface: #3A230A;
-  --burnt-orange: #A4530C;
-  --sage: #8DA28C;
-  --text: #EEE9C1;
+  color-scheme: light;
+  --powder-blue: #A5BDE1;
+  --dried-plum: #6E1E3B;
+  --golden-yellow: #F9DD8A;
+  --ivory: #F7F6D7;
   --serif: "Newsreader", Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
 }
@@ -44,29 +43,29 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  color: var(--text);
-  background-color: var(--background);
+  color: var(--dried-plum);
+  background-color: var(--ivory);
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.65;
 }
 
 a {
-  color: var(--sage);
+  color: var(--dried-plum);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--sage);
+  text-decoration-color: var(--powder-blue);
 }
 
 a:hover {
-  color: var(--text);
+  color: var(--dried-plum);
   text-decoration-thickness: 3px;
-  text-decoration-color: var(--sage);
+  text-decoration-color: var(--powder-blue);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--sage);
+  outline: 3px solid var(--powder-blue);
   outline-offset: 4px;
 }
 
@@ -114,8 +113,8 @@ h4 {
 }
 
 ::selection {
-  color: var(--background);
-  background: var(--sage);
+  color: var(--ivory);
+  background: var(--dried-plum);
 }
 
 .skip-link {
@@ -125,9 +124,9 @@ h4 {
   left: 0.5rem;
   padding: 0.6rem 0.9rem;
   transform: translateY(-160%);
-  border: 2px solid var(--burnt-orange);
-  color: var(--background);
-  background: var(--sage);
+  border: 2px solid var(--dried-plum);
+  color: var(--ivory);
+  background: var(--powder-blue);
   font-weight: 700;
 }
 

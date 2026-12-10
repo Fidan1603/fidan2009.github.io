@@ -7,8 +7,8 @@
   position: relative;
   z-index: 5;
   width: 100%;
-  border-bottom: 2px solid var(--burnt-orange);
-  background: var(--surface);
+  border-bottom: 2px solid var(--dried-plum);
+  background: var(--powder-blue);
 }
 
 .site-header-inner {
@@ -23,14 +23,14 @@
 }
 
 .wordmark {
-  color: var(--text);
+  color: var(--dried-plum);
   font-weight: 900;
   text-decoration: none;
   letter-spacing: 0.04em;
 }
 
 .wordmark span {
-  color: var(--sage);
+  color: var(--powder-blue);
 }
 
 .primary-nav {
@@ -40,7 +40,7 @@
 }
 
 .primary-nav a {
-  color: var(--text);
+  color: var(--dried-plum);
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
@@ -48,9 +48,9 @@
 
 .primary-nav a[aria-current="page"] {
   padding-bottom: 0.25rem;
-  color: var(--sage);
+  color: var(--dried-plum);
   text-decoration: underline;
-  text-decoration-color: var(--sage);
+  text-decoration-color: var(--powder-blue);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.45em;
 }
@@ -62,8 +62,8 @@
 .site-footer {
   width: 100%;
   margin: 4rem 0 0;
-  border-top: 2px solid var(--burnt-orange);
-  background: var(--surface);
+  border-top: 2px solid var(--dried-plum);
+  background: var(--powder-blue);
   font-size: 0.85rem;
 }
 
@@ -83,7 +83,7 @@
 
 .footer-divider {
   padding-inline: 0.35rem;
-  color: var(--text);
+  color: var(--dried-plum);
 }
 
 .footer-links {
@@ -101,7 +101,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--sage);
+  color: var(--powder-blue);
   font-weight: 700;
 }
 
@@ -118,9 +118,9 @@
   .nav-toggle {
     display: inline-block;
     padding: 0.4rem 0.7rem;
-    border: 2px solid var(--burnt-orange);
-    box-shadow: 3px 3px 0 var(--burnt-orange);
-    background: var(--surface);
+    border: 2px solid var(--dried-plum);
+    box-shadow: 3px 3px 0 var(--dried-plum);
+    background: var(--powder-blue);
     font-weight: 700;
   }
 
@@ -135,9 +135,9 @@
     gap: 0;
     width: 100%;
     padding: 0.4rem 1rem;
-    border: 2px solid var(--burnt-orange);
-    background: var(--surface);
-    box-shadow: 4px 4px 0 var(--burnt-orange);
+    border: 2px solid var(--dried-plum);
+    background: var(--powder-blue);
+    box-shadow: 4px 4px 0 var(--dried-plum);
   }
 
   .primary-nav.is-open {

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="title description">
   <title id="title">Profile photo placeholder</title>
   <desc id="description">A field notebook label waiting for Fidan's profile photo.</desc>
-  <rect width="400" height="500" fill="#3A230A"/>
-  <path d="M50 55h300v390H50z" fill="#26160A" stroke="#A4530C" stroke-width="8"/>
-  <path d="M105 170h190v155H105z" fill="#A4530C"/>
-  <path d="M145 205h110v80H145z" fill="#3A230A"/>
-  <path d="M170 220h60v48h-60z" fill="#8DA28C"/>
-  <path d="M80 355h240v8H80zM105 382h190v8H105zM130 409h140v8H130z" fill="#EEE9C1"/>
-  <text x="200" y="126" fill="#EEE9C1" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">PHOTO SLOT</text>
+  <rect width="400" height="500" fill="#A5BDE1"/>
+  <path d="M50 55h300v390H50z" fill="#F7F6D7" stroke="#6E1E3B" stroke-width="8"/>
+  <path d="M105 170h190v155H105z" fill="#6E1E3B"/>
+  <path d="M145 205h110v80H145z" fill="#A5BDE1"/>
+  <path d="M170 220h60v48h-60z" fill="#A5BDE1"/>
+  <path d="M80 355h240v8H80zM105 382h190v8H105zM130 409h140v8H130z" fill="#F7F6D7"/>
+  <text x="200" y="126" fill="#F7F6D7" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">PHOTO SLOT</text>
 </svg>

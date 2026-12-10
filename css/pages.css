@@ -19,7 +19,7 @@
 
 h1 em,
 h2 em {
-  color: var(--sage);
+  color: var(--dried-plum);
   font-weight: 400;
 }
 
@@ -38,12 +38,12 @@ h2 em {
 .margin-note {
   max-width: 42ch;
   margin: 2.5rem 0 0;
-  color: var(--text);
+  color: var(--dried-plum);
   font-size: 0.9rem;
 }
 
 .cursor {
-  color: var(--text);
+  color: var(--dried-plum);
   animation: cursor-blink 1s steps(2, start) infinite;
 }
 
@@ -52,17 +52,17 @@ h2 em {
   width: min(100%, 340px);
   margin: 0 auto;
   padding: 0.8rem;
-  border: 2px solid var(--burnt-orange);
-  background: var(--surface);
-  box-shadow: 8px 8px 0 var(--burnt-orange);
+  border: 2px solid var(--dried-plum);
+  background: var(--powder-blue);
+  box-shadow: 8px 8px 0 var(--dried-plum);
 }
 
 .profile-frame {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  border: 2px solid var(--burnt-orange);
-  background: var(--surface);
+  border: 2px solid var(--dried-plum);
+  background: var(--powder-blue);
 }
 
 .profile-frame img {
@@ -88,7 +88,7 @@ h2 em {
   gap: 2rem;
   margin-top: 1.2rem;
   padding: 1.2rem 0 1.5rem;
-  border-top: 2px solid var(--burnt-orange);
+  border-top: 2px solid var(--dried-plum);
 }
 
 .home-index .eyebrow {
@@ -110,15 +110,15 @@ h2 em {
 
 .home-index li span {
   margin-right: 0.4rem;
-  color: var(--text);
+  color: var(--dried-plum);
   font-weight: 900;
 }
 
 .index-stamp {
   padding: 0.45rem;
-  border: 2px solid var(--burnt-orange);
-  color: var(--text);
-  background: var(--surface);
+  border: 2px solid var(--dried-plum);
+  color: var(--dried-plum);
+  background: var(--powder-blue);
   font-size: 0.7rem;
   font-weight: 900;
   line-height: 1.3;
@@ -131,11 +131,11 @@ h2 em {
   gap: 1rem;
   margin-top: 1rem;
   padding: 1rem 0 0;
-  border-top: 2px solid var(--burnt-orange);
+  border-top: 2px solid var(--dried-plum);
 }
 
 .home-strip p {
-  color: var(--text);
+  color: var(--dried-plum);
 }
 
 .home-strip p {
@@ -147,14 +147,14 @@ h2 em {
 }
 
 .strip-number {
-  color: var(--sage);
+  color: var(--powder-blue);
   font-family: var(--serif);
   font-size: 1.2rem;
 }
 
 .page-heading {
   padding: clamp(3rem, 8vw, 6rem) 0 2.5rem;
-  border-bottom: 2px solid var(--burnt-orange);
+  border-bottom: 2px solid var(--dried-plum);
 }
 
 .page-heading h1 {
@@ -166,8 +166,8 @@ h2 em {
   max-width: 56ch;
   margin: 0 0 0 auto;
   padding-left: 1rem;
-  border-left: 3px solid var(--burnt-orange);
-  color: var(--text);
+  border-left: 3px solid var(--dried-plum);
+  color: var(--dried-plum);
 }
 
 .about-columns {
@@ -182,18 +182,18 @@ h2 em {
   position: relative;
   min-height: 270px;
   padding: 1.5rem;
-  border: 2px solid var(--burnt-orange);
-  box-shadow: 6px 6px 0 var(--burnt-orange);
-  background: var(--surface);
+  border: 2px solid var(--dried-plum);
+  box-shadow: 6px 6px 0 var(--dried-plum);
+  background: var(--powder-blue);
 }
 
 .education-record {
-  border-left: 8px solid var(--burnt-orange);
+  border-left: 8px solid var(--dried-plum);
 }
 
 .skill-record {
   margin-top: 3rem;
-  border-top: 8px solid var(--burnt-orange);
+  border-top: 8px solid var(--dried-plum);
 }
 
 .about-record h2,
@@ -209,7 +209,7 @@ h2 em {
   position: absolute;
   right: 1rem;
   bottom: 0.8rem;
-  color: var(--text);
+  color: var(--dried-plum);
   font-size: 0.7rem;
   font-weight: 900;
 }
@@ -225,9 +225,9 @@ h2 em {
 
 .skill-list li {
   padding: 0.35rem 0.5rem;
-  border: 2px solid var(--burnt-orange);
-  color: var(--background);
-  background: var(--sage);
+  border: 2px solid var(--dried-plum);
+  color: var(--ivory);
+  background: var(--powder-blue);
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -237,8 +237,8 @@ h2 em {
   grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.2fr);
   gap: 1rem 3rem;
   padding: 2rem 0;
-  border-top: 2px solid var(--burnt-orange);
-  border-bottom: 2px solid var(--burnt-orange);
+  border-top: 2px solid var(--dried-plum);
+  border-bottom: 2px solid var(--dried-plum);
 }
 
 .activity-list {
@@ -250,7 +250,7 @@ h2 em {
   grid-template-columns: minmax(120px, 0.65fr) minmax(0, 1.35fr);
   gap: 1rem;
   padding: 0.65rem 0;
-  border-bottom: 1px solid var(--burnt-orange);
+  border-bottom: 1px solid var(--dried-plum);
 }
 
 .activity-list dt {
@@ -265,7 +265,7 @@ h2 em {
   grid-column: 2;
   justify-self: end;
   margin: 0;
-  color: var(--text);
+  color: var(--dried-plum);
   font-weight: 800;
 }
 
@@ -291,7 +291,7 @@ h2 em {
 }
 
 .language-row b {
-  color: var(--text);
+  color: var(--dried-plum);
 }
 
 .language-row .annotation {
@@ -308,7 +308,7 @@ h2 em {
   gap: clamp(1.5rem, 5vw, 4rem);
   align-items: center;
   padding: 3.5rem 0;
-  border-bottom: 2px solid var(--burnt-orange);
+  border-bottom: 2px solid var(--dried-plum);
 }
 
 .project-two {
@@ -319,15 +319,15 @@ h2 em {
   position: relative;
   width: 100%;
   padding: 0.7rem;
-  border: 2px solid var(--burnt-orange);
-  background: var(--surface);
-  box-shadow: 7px 7px 0 var(--burnt-orange);
+  border: 2px solid var(--dried-plum);
+  background: var(--powder-blue);
+  box-shadow: 7px 7px 0 var(--dried-plum);
 }
 
 .project-image-wrap img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  border: 2px solid var(--burnt-orange);
+  border: 2px solid var(--dried-plum);
   object-fit: cover;
 }
 
@@ -338,7 +338,7 @@ h2 em {
 }
 
 .project-two .project-image-wrap {
-  box-shadow: 7px 7px 0 var(--burnt-orange);
+  box-shadow: 7px 7px 0 var(--dried-plum);
 }
 
 .project-three .project-image-wrap {
@@ -347,7 +347,7 @@ h2 em {
 
 .project-date {
   float: right;
-  color: var(--text);
+  color: var(--dried-plum);
 }
 
 .project-copy h2 {
@@ -367,11 +367,11 @@ h2 em {
   grid-template-columns: 5.8rem minmax(0, 1fr);
   gap: 0.8rem;
   padding: 0.55rem 0;
-  border-top: 1px solid var(--burnt-orange);
+  border-top: 1px solid var(--dried-plum);
 }
 
 .project-facts dt {
-  color: var(--text);
+  color: var(--dried-plum);
   font-weight: 900;
 }
 

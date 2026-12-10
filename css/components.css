@@ -9,9 +9,9 @@
 .stamp-mark {
   display: inline-block;
   padding: 0.25rem 0.45rem;
-  border: 2px solid var(--burnt-orange);
-  color: var(--background);
-  background: var(--sage);
+  border: 2px solid var(--dried-plum);
+  color: var(--dried-plum);
+  background: var(--golden-yellow);
 }
 
 .button {
@@ -20,8 +20,8 @@
   justify-content: center;
   min-height: 48px;
   padding: 0.65rem 0.9rem;
-  border: 2px solid var(--burnt-orange);
-  box-shadow: 4px 4px 0 var(--burnt-orange);
+  border: 2px solid var(--dried-plum);
+  box-shadow: 4px 4px 0 var(--dried-plum);
   font-size: 1.125rem;
   font-weight: 800;
   text-align: center;
@@ -29,37 +29,37 @@
 }
 
 .button-ink {
-  color: var(--text);
-  background: var(--burnt-orange);
+  color: var(--dried-plum);
+  background: var(--golden-yellow);
 }
 
 .button-ink:hover {
-  color: var(--text);
-  background: var(--burnt-orange);
+  color: var(--dried-plum);
+  background: var(--golden-yellow);
 }
 
 .button-outline {
-  color: var(--text);
-  background: var(--surface);
+  color: var(--dried-plum);
+  background: var(--powder-blue);
 }
 
 .button-outline:hover {
-  color: var(--text);
-  background: var(--burnt-orange);
+  color: var(--dried-plum);
+  background: var(--dried-plum);
 }
 
 .text-link {
   display: inline-block;
   padding: 0.25rem 0;
-  border-bottom: 2px solid var(--sage);
+  border-bottom: 2px solid var(--powder-blue);
   font-weight: 800;
 }
 
 .annotation {
   max-width: 34ch;
   padding-left: 0.8rem;
-  border-left: 3px solid var(--burnt-orange);
-  color: var(--text);
+  border-left: 3px solid var(--dried-plum);
+  color: var(--dried-plum);
   font-size: 0.9rem;
 }
 
@@ -67,9 +67,9 @@
 .image-index {
   display: inline-block;
   padding: 0.2rem 0.4rem;
-  border: 2px solid var(--burnt-orange);
-  color: var(--background);
-  background: var(--sage);
+  border: 2px solid var(--dried-plum);
+  color: var(--dried-plum);
+  background: var(--golden-yellow);
   font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -79,9 +79,9 @@ kbd {
   min-width: 1.6em;
   display: inline-block;
   padding: 0.05rem 0.25rem;
-  border: 1px solid var(--burnt-orange);
-  box-shadow: 2px 2px 0 var(--burnt-orange);
-  background: var(--surface);
+  border: 1px solid var(--dried-plum);
+  box-shadow: 2px 2px 0 var(--dried-plum);
+  background: var(--powder-blue);
   font: inherit;
   font-size: 0.8rem;
   text-align: center;
