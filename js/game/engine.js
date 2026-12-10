@@ -1,35 +1,24 @@
-const {
-  stations,
-  bonusItem,
-  startingPosition,
-  isBlocked,
-  drawWorld,
-  stationInReach
-} = window.LibraryWorld;
-const { showStation, showBonus, showCertificate } = window.LibraryUI;
+(function () {
+  const canvas = document.querySelector("#game-canvas");
+  const context = canvas?.getContext("2d");
+  const dialog = document.querySelector("#paper-dialog");
+  const dialogContent = document.querySelector("#dialog-content");
+  const countDisplay = document.querySelector("#paper-count");
+  const statusDisplay = document.querySelector("#game-status");
+  const soundButton = document.querySelector("#sound-toggle");
+  const { papers, startingPosition, isBlocked, drawWorld, paperInReach } = window.LibraryWorld;
 
-const canvas = document.querySelector("#game-canvas");
-const context = canvas?.getContext("2d");
-const dialog = document.querySelector("#station-dialog");
-const dialogContent = document.querySelector("#dialog-content");
-const countDisplay = document.querySelector("#stamp-count");
-const statusDisplay = document.querySelector("#game-status");
-const soundButton = document.querySelector("#sound-toggle");
+  if (!canvas || !context || !dialog || !dialogContent || !countDisplay || !statusDisplay || !soundButton) return;
 
-const player = { ...startingPosition };
-const stamps = new Set();
-let foundBonus = false;
-let soundEnabled = false;
-let audioContext;
-let certificateShown = false;
-const interactButton = document.querySelector("#interact-button");
+  const player = { ...startingPosition };
+  const foundPapers = new Set();
+  let soundEnabled = false;
+  let audioContext;
 
-if (canvas && context && dialog && dialogContent && countDisplay && statusDisplay && soundButton && interactButton) {
-  function playTone(frequency, duration = 0.07) {
+  function playTone(frequency, duration = 0.08) {
     if (!soundEnabled) return;
     const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextConstructor) return;
-
     if (!audioContext) audioContext = new AudioContextConstructor();
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
@@ -44,14 +33,39 @@ if (canvas && context && dialog && dialogContent && countDisplay && statusDispla
   }
 
   function render() {
-    drawWorld(context, player, stamps, foundBonus);
+    drawWorld(context, player, foundPapers);
   }
 
-  function updateNearby() {
-    const station = stationInReach(player);
-    statusDisplay.textContent = station
-      ? `${station.label} nearby — press E to open it.`
-      : "Use arrow keys or WASD to walk. Stand beside a station and press E.";
+  function openNearbyPaper() {
+    if (dialog.open) return;
+    const paper = papers.find((item) => {
+      const distance = Math.abs(player.x - item.x) + Math.abs(player.y - item.y);
+      return distance <= 1 && !foundPapers.has(item.id);
+    });
+    if (!paper) {
+      statusDisplay.textContent = "No paper in reach. Walk closer to a crumpled paper.";
+      return;
+    }
+
+    foundPapers.add(paper.id);
+    countDisplay.textContent = `Papers ${foundPapers.size}/${papers.length}`;
+    countDisplay.classList.remove("is-flipping");
+    requestAnimationFrame(() => countDisplay.classList.add("is-flipping"));
+    playTone(foundPapers.size === papers.length ? 660 : 440, 0.12);
+    dialogContent.innerHTML = `
+      <p class="eyebrow">PAPER ${foundPapers.size} / ${papers.length}</p>
+      <div class="dialog-content">
+        <h2 id="dialog-title">${foundPapers.size === papers.length ? "The last paper" : "A note unfolds"}</h2>
+        <p>${paper.text}</p>
+        ${foundPapers.size === papers.length ? `
+          <div class="gift-line" aria-label="Tulip bouquet gift">
+            <span class="tulip-mark" aria-hidden="true"></span>
+            <p>A tulip bouquet is waiting with the last paper.</p>
+          </div>
+          <a class="button button-ink" href="assets/cv.pdf" download>Download my CV (PDF)</a>` : ""}
+      </div>`;
+    dialog.showModal();
+    render();
   }
 
   function move(direction) {
@@ -61,48 +75,19 @@ if (canvas && context && dialog && dialogContent && countDisplay && statusDispla
     if (direction === "down") next.y += 1;
     if (direction === "left") next.x -= 1;
     if (direction === "right") next.x += 1;
-
     if (!isBlocked(next.x, next.y)) {
       player.x = next.x;
       player.y = next.y;
       playTone(220, 0.045);
-      if (!foundBonus && player.x === bonusItem.x && player.y === bonusItem.y) {
-        foundBonus = true;
-        playTone(660, 0.14);
-        statusDisplay.textContent = "You found the tucked-away note.";
-        showBonus(dialog, dialogContent, updateNearby);
-      } else {
-        updateNearby();
-      }
+      const nearby = papers.find((paper) =>
+        !foundPapers.has(paper.id) &&
+        Math.abs(player.x - paper.x) + Math.abs(player.y - paper.y) <= 1
+      );
+      statusDisplay.textContent = nearby
+        ? "A crumpled paper is nearby."
+        : "Use arrow keys or WASD to walk. Touch a paper by walking into it.";
+      if (paperInReach(player)) openNearbyPaper();
       render();
-    }
-  }
-
-  function openNearbyStation() {
-    const station = stationInReach(player);
-    if (!station) {
-      statusDisplay.textContent = "No station in reach. Walk closer to a desk, toolbox, bookshelf, noticeboard, or telephone.";
-      return;
-    }
-
-    if (!stamps.has(station.id)) {
-      stamps.add(station.id);
-      countDisplay.textContent = `${stamps.size}/5`;
-      countDisplay.classList.remove("is-flipping");
-      requestAnimationFrame(() => countDisplay.classList.add("is-flipping"));
-      playTone(440, 0.12);
-    }
-
-    showStation(dialog, dialogContent, station.id, updateNearby);
-    render();
-
-    if (stamps.size === stations.length && !certificateShown) {
-      certificateShown = true;
-      dialog.addEventListener("close", () => {
-        if (stamps.size === stations.length) {
-          showCertificate(dialog, dialogContent, updateNearby);
-        }
-      }, { once: true });
     }
   }
 
@@ -113,32 +98,21 @@ if (canvas && context && dialog && dialogContent && countDisplay && statusDispla
       dialog.close();
       return;
     }
-
     const directions = {
-      arrowup: "up",
-      w: "up",
-      arrowdown: "down",
-      s: "down",
-      arrowleft: "left",
-      a: "left",
-      arrowright: "right",
-      d: "right"
+      arrowup: "up", w: "up",
+      arrowdown: "down", s: "down",
+      arrowleft: "left", a: "left",
+      arrowright: "right", d: "right"
     };
-
     if (directions[key]) {
       event.preventDefault();
       move(directions[key]);
-    } else if (key === "e" && !dialog.open) {
-      event.preventDefault();
-      openNearbyStation();
     }
   });
 
   document.querySelectorAll("[data-move]").forEach((button) => {
     button.addEventListener("click", () => move(button.dataset.move));
   });
-
-  interactButton.addEventListener("click", openNearbyStation);
 
   soundButton.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
@@ -147,19 +121,13 @@ if (canvas && context && dialog && dialogContent && countDisplay && statusDispla
     if (soundEnabled) playTone(523, 0.09);
   });
 
-  dialog.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement && event.target.href) {
-      dialog.close();
-    }
-  });
-
-  dialog.addEventListener("close", updateNearby);
+  dialog.addEventListener("close", render);
 
   function gameLoop() {
     render();
     requestAnimationFrame(gameLoop);
   }
 
-  updateNearby();
+  render();
   requestAnimationFrame(gameLoop);
-}
+})();
