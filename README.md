@@ -2,7 +2,7 @@
 
 A static, personal portfolio for SITE 1101 (Principles of Information Systems). It is built with HTML, CSS, and vanilla JavaScript; there is no framework, build step, or server-side code. Pages use relative paths so the site can be hosted from the repository root or a subfolder.
 
-The visual theme uses a flat `#26160A` page background and `#3A230A` surfaces, with `#A4530C` burnt orange for borders and fills, `#8DA28C` sage accents, and `#EEE9C1` text. Headings use self-hosted Newsreader; body copy and controls use self-hosted DM Sans, both under the SIL Open Font License.
+The visual theme uses Ivory `#F7F6D7` for the page background, Dried Plum `#6E1E3B` for text and hard borders, Powder Blue `#A5BDE1` for cards and surfaces, and Golden Yellow `#F9DD8A` for highlights and buttons. Headings use self-hosted Newsreader; body copy and controls use self-hosted DM Sans, both under the SIL Open Font License.
 
 ## Run it
 
