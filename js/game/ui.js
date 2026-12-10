@@ -78,7 +78,7 @@
       <p class="eyebrow">A TUCKED-AWAY NOTE</p>
       <div class="dialog-content">
         <h2 id="dialog-title">A note I left</h2>
-        <p>I play Sudoku at Master's level. In our robotics project, we lost two of our three lab sessions and got most of the robot working in the last 15 minutes.</p>
+        <p>Our robotics team lost two of our three lab sessions. We got most of the working robot together during the final 15 minutes.</p>
         <span class="dialog-stamp">MARGIN NOTE FOUND</span>
       </div>`;
     if (!dialog.open) dialog.showModal();

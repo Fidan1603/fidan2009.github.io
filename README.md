@@ -65,7 +65,7 @@ The supplied project screenshots and profile portrait have not been added yet. F
 3. Added education, skills, activities, languages, and the volunteer-role follow-up note.
 4. Added write-ups for all three required SITE 1101 projects with local image placeholders.
 5. Built the pixel-art game room, movement, collision, touch controls, and station dialogs.
-6. Added stamps, the Sudoku bonus note, the completion certificate, sound toggle, and plain accessible resume.
+6. Added stamp stations, the tucked-away robotics note, the completion certificate, sound toggle, and plain accessible resume.
 7. Added responsive layouts, keyboard focus states, reduced-motion handling, and local link/image checks.
 8. Added this README, credits, and the factual draft CV.
 9. Rechecked local links, images, fonts, PDF loading, the five-stamp game route, and the 360px layout.
