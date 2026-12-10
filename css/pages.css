@@ -60,7 +60,7 @@ h2 em {
 .profile-frame {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   border: 2px solid var(--dried-plum);
   background: var(--powder-blue);
 }
