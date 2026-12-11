@@ -65,7 +65,7 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--powder-blue);
+  outline: 3px solid var(--dried-plum);
   outline-offset: 4px;
 }
 
@@ -125,7 +125,7 @@ h4 {
   padding: 0.6rem 0.9rem;
   transform: translateY(-160%);
   border: 2px solid var(--dried-plum);
-  color: var(--ivory);
+  color: var(--dried-plum);
   background: var(--powder-blue);
   font-weight: 700;
 }

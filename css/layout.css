@@ -30,7 +30,7 @@
 }
 
 .wordmark span {
-  color: var(--powder-blue);
+  color: var(--golden-yellow);
 }
 
 .primary-nav {
@@ -50,7 +50,7 @@
   padding-bottom: 0.25rem;
   color: var(--dried-plum);
   text-decoration: underline;
-  text-decoration-color: var(--powder-blue);
+  text-decoration-color: var(--golden-yellow);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.45em;
 }
@@ -101,7 +101,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--powder-blue);
+  color: var(--dried-plum);
   font-weight: 700;
 }
 
