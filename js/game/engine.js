@@ -6,14 +6,17 @@
   const countDisplay = document.querySelector("#paper-count");
   const statusDisplay = document.querySelector("#game-status");
   const soundButton = document.querySelector("#sound-toggle");
-  const { papers, startingPosition, isBlocked, drawWorld, paperInReach } = window.LibraryWorld;
+  const { bouquetMarkup } = window.LibraryUI;
+  const { papers, startingPosition, isBlocked, drawWorld, paperAt } = window.LibraryWorld;
 
   if (!canvas || !context || !dialog || !dialogContent || !countDisplay || !statusDisplay || !soundButton) return;
 
-  const player = { ...startingPosition };
+  const player = { ...startingPosition, facing: "down", walkingUntil: 0 };
   const foundPapers = new Set();
   let soundEnabled = false;
   let audioContext;
+  let returnFocus = null;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function playTone(frequency, duration = 0.08) {
     if (!soundEnabled) return;
@@ -32,40 +35,53 @@
     oscillator.stop(audioContext.currentTime + duration);
   }
 
-  function render() {
-    drawWorld(context, player, foundPapers);
-  }
-
-  function openNearbyPaper() {
+  function openPaper(paper) {
     if (dialog.open) return;
-    const paper = papers.find((item) => {
-      const distance = Math.abs(player.x - item.x) + Math.abs(player.y - item.y);
-      return distance <= 1 && !foundPapers.has(item.id);
-    });
-    if (!paper) {
-      statusDisplay.textContent = "No paper in reach. Walk closer to a crumpled paper.";
-      return;
+    const index = papers.indexOf(paper);
+    const isFinalPaper = index === papers.length - 1;
+    returnFocus = document.activeElement;
+    if (!returnFocus || returnFocus === document.body) {
+      canvas.focus({ preventScroll: true });
+      returnFocus = canvas;
     }
 
-    foundPapers.add(paper.id);
-    countDisplay.textContent = `Papers ${foundPapers.size}/${papers.length}`;
-    countDisplay.classList.remove("is-flipping");
-    requestAnimationFrame(() => countDisplay.classList.add("is-flipping"));
-    playTone(foundPapers.size === papers.length ? 660 : 440, 0.12);
     dialogContent.innerHTML = `
-      <p class="eyebrow">PAPER ${foundPapers.size} / ${papers.length}</p>
-      <div class="dialog-content">
-        <h2 id="dialog-title">${foundPapers.size === papers.length ? "The last paper" : "A note unfolds"}</h2>
-        <p>${paper.text}</p>
-        ${foundPapers.size === papers.length ? `
-          <div class="gift-line" aria-label="Tulip bouquet gift">
-            <span class="tulip-mark" aria-hidden="true"></span>
-            <p>A tulip bouquet is waiting with the last paper.</p>
-          </div>
-          <a class="button button-ink" href="assets/cv.pdf" download>Download my CV (PDF)</a>` : ""}
+      <div class="unfolded-paper">
+        <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close paper">Close</button></form>
+        <p class="paper-number-label">Paper ${paper.number} of ${papers.length}</p>
+        <div class="paper-copy">
+          <h2 id="dialog-title">${isFinalPaper ? "A note, and a little gift" : "A note unfolds"}</h2>
+          <p>${paper.text}</p>
+          ${isFinalPaper ? `
+            <div class="bonus-note">
+              <span class="bonus-label">HIDDEN ROBOTICS NOTE</span>
+              <p>For our LEGO Mindstorms EV3 project, we lost two of our three lab sessions and got most of the robot working in the last 15 minutes.</p>
+            </div>
+            ${bouquetMarkup()}
+            <p class="congratulations">You found all five papers. I hope the tulips brighten your day.</p>
+            <!-- TODO: Replace assets/cv.pdf when the final CV is ready. -->
+            <a class="button button-ink cv-download" href="assets/cv.pdf" download>Download my CV</a>` : ""}
+        </div>
       </div>`;
     dialog.showModal();
-    render();
+    const closeButton = dialog.querySelector(".dialog-close");
+    closeButton?.focus({ preventScroll: true });
+  }
+
+  function tryCollectPaper() {
+    const touchedPaper = paperAt(player);
+    if (!touchedPaper || foundPapers.has(touchedPaper.id)) return false;
+    if (touchedPaper.number !== foundPapers.size + 1) {
+      statusDisplay.textContent = `Find paper ${foundPapers.size + 1} first.`;
+      return true;
+    }
+    foundPapers.add(touchedPaper.id);
+    countDisplay.textContent = `Papers ${foundPapers.size}/${papers.length}`;
+    countDisplay.classList.remove("is-flipping");
+    if (!reduceMotion.matches) requestAnimationFrame(() => countDisplay.classList.add("is-flipping"));
+    playTone(foundPapers.size === papers.length ? 660 : 440, 0.12);
+    openPaper(touchedPaper);
+    return true;
   }
 
   function move(direction) {
@@ -75,19 +91,14 @@
     if (direction === "down") next.y += 1;
     if (direction === "left") next.x -= 1;
     if (direction === "right") next.x += 1;
-    if (!isBlocked(next.x, next.y)) {
-      player.x = next.x;
-      player.y = next.y;
-      playTone(220, 0.045);
-      const nearby = papers.find((paper) =>
-        !foundPapers.has(paper.id) &&
-        Math.abs(player.x - paper.x) + Math.abs(player.y - paper.y) <= 1
-      );
-      statusDisplay.textContent = nearby
-        ? "A crumpled paper is nearby."
-        : "Use arrow keys or WASD to walk. Touch a paper by walking into it.";
-      if (paperInReach(player)) openNearbyPaper();
-      render();
+    player.facing = direction;
+    if (isBlocked(next.x, next.y)) return;
+    player.x = next.x;
+    player.y = next.y;
+    player.walkingUntil = performance.now() + (reduceMotion.matches ? 0 : 240);
+    playTone(220, 0.045);
+    if (!tryCollectPaper()) {
+      statusDisplay.textContent = "Use arrow keys or WASD to walk. Touch the next numbered paper.";
     }
   }
 
@@ -121,10 +132,29 @@
     if (soundEnabled) playTone(523, 0.09);
   });
 
-  dialog.addEventListener("close", render);
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+      dialog.close();
+    }
+  });
 
-  function gameLoop() {
+  dialog.addEventListener("close", () => {
     render();
+    if (returnFocus?.isConnected && typeof returnFocus.focus === "function") {
+      returnFocus.focus({ preventScroll: true });
+    }
+    returnFocus = null;
+  });
+
+  function render(time = 0) {
+    drawWorld(context, player, foundPapers, time);
+  }
+
+  function gameLoop(time) {
+    render(time);
     requestAnimationFrame(gameLoop);
   }
 

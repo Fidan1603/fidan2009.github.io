@@ -43,13 +43,13 @@
 
     <section class="game-shell" aria-label="Playable resume">
       <div class="game-tools">
-        <p class="paper-counter" aria-live="polite"><span>PAPERS</span><strong id="paper-count">Papers 0/9</strong></p>
+        <p class="paper-counter" aria-live="polite"><span>PAPERS</span><strong id="paper-count">Papers 0/5</strong></p>
         <p id="game-status" class="game-status" role="status">Use arrow keys or WASD to walk. Touch a paper to unfold it.</p>
         <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
       </div>
 
       <div class="game-screen-wrap">
-        <canvas id="game-canvas" width="320" height="208" aria-label="Pixel-art courtyard with a girl and scattered paper balls.">Interactive paper-ball scene. The same resume is available below.</canvas>
+        <canvas id="game-canvas" width="320" height="208" tabindex="0" aria-label="Pixel-art courtyard with a girl and five numbered, crumpled papers.">Interactive paper-ball scene. The same resume is available below.</canvas>
       </div>
 
       <div class="game-controls">
@@ -66,7 +66,6 @@
     </section>
 
     <dialog id="paper-dialog" class="paper-dialog" aria-labelledby="dialog-title">
-      <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close note">Close [Esc]</button></form>
       <div id="dialog-content"></div>
     </dialog>
 
@@ -78,17 +77,17 @@
       </header>
       <div class="plain-resume-grid">
         <article class="plain-station" id="read-education">
-          <p class="eyebrow">STAMP 01 / EDUCATION</p>
+          <p class="eyebrow">PAPER 01 / EDUCATION</p>
           <h3>My route to ADA</h3>
           <p>I graduated from School No. 72 and entered ADA University through the DIM exam with a score of 660.1. I am a first-year Computer Engineering student.</p>
         </article>
         <article class="plain-station" id="read-skills">
-          <p class="eyebrow">STAMP 02 / TOOLBOX</p>
+          <p class="eyebrow">PAPER 02 / TOOLBOX</p>
           <h3>Skills</h3>
           <ul><li>Programming</li><li>Web designing</li><li>Debugging</li><li>Troubleshooting</li><li>Collaborating</li></ul>
         </article>
         <article class="plain-station plain-projects" id="read-projects">
-          <p class="eyebrow">STAMP 03 / BOOKSHELF</p>
+          <p class="eyebrow">PAPER 03 / PROJECTS</p>
           <h3>Three books from class</h3>
           <div class="plain-book">
             <img src="assets/img/projects/project1-placeholder.svg" alt="Placeholder illustration for breadboard logic gates">
@@ -104,12 +103,12 @@
           </div>
         </article>
         <article class="plain-station" id="read-activities">
-          <p class="eyebrow">STAMP 04 / NOTICEBOARD</p>
+          <p class="eyebrow">PAPER 04 / CLUBS</p>
           <h3>Clubs and activities</h3>
           <p>I play Sudoku and mobile games, and I spend time with the AI, Math and Cinema clubs at ADA.</p>
         </article>
         <article class="plain-station" id="read-contact">
-          <p class="eyebrow">STAMP 05 / TELEPHONE</p>
+          <p class="eyebrow">PAPER 05 / CONTACT</p>
           <h3>Contact</h3>
           <p>Languages: Azerbaijani (native), English (B2), Russian (A2).</p>
           <p>Future goal: AI engineering.</p>
