@@ -13,7 +13,7 @@ Open `index.html` directly in a browser, or serve this folder with any static fi
 - **Home** — a short introduction, a profile-image placeholder, and links to the project notes and game.
 - **About** — education, skills, clubs, languages, and a note about Fidan's AI engineering goal.
 - **Projects** — the three SITE 1101 builds: Logic Gates on a Breadboard, Hour of Code / Hour of AI, and the Line-Following Robot.
-- **Game resume** — *The Night Shift at the Library of Me*, with keyboard and touch movement, five stamp stations, a bonus note, generated sound, and a plain-text alternative.
+- **Game resume** — *The Night Shift at the Library of Me*, with keyboard and touch movement, five numbered paper notes, a hidden robotics note, generated sound, and a plain-text alternative.
 
 ## Structure
 
@@ -47,7 +47,7 @@ Navigation and footer markup are kept consistent across pages so the site works 
 
 ## Photos and CV
 
-The supplied project screenshots and profile portrait have not been added yet. For now, the site uses locally stored, clearly labeled SVG placeholders. When available, add `assets/img/profile.jpg` and the three project images named in the comments in `projects.html`, then update the corresponding image paths and alt text. The game and text-only resume use those same project placeholders.
+The profile portrait and project screenshots are optional local files. Add the project photos as `assets/img/project1-logic-gates.jpg`, `assets/img/project2-hour-of-ai.jpg`, and `assets/img/project3-robotics.jpg`; the Projects page displays a labeled fallback if one is missing. Replace the three `YOUTUBE_URL_PROJECT_*` values in `projects.html` with each video's full YouTube URL to reveal its link. The game and text-only resume use the locally stored project illustrations.
 
 `assets/cv.pdf` is a short factual draft assembled from the details provided for this site. Replace it with Fidan's designed CV when ready.
 
@@ -64,8 +64,8 @@ The supplied project screenshots and profile portrait have not been added yet. F
 2. Built the home page with a labeled portrait placeholder and notebook index.
 3. Added education, skills, activities, languages, and the volunteer-role follow-up note.
 4. Added write-ups for all three required SITE 1101 projects with local image placeholders.
-5. Built the pixel-art game room, movement, collision, touch controls, and station dialogs.
-6. Added stamp stations, the tucked-away robotics note, the completion certificate, sound toggle, and plain accessible resume.
+5. Built the pixel-art game scene, movement, collision, touch controls, and note dialogs.
+6. Added five sequential crumpled papers, the tucked-away robotics note, a tulip bouquet and CV reward, sound toggle, and plain accessible resume.
 7. Added responsive layouts, keyboard focus states, reduced-motion handling, and local link/image checks.
 8. Added this README, credits, and the factual draft CV.
-9. Rechecked local links, images, fonts, PDF loading, the five-stamp game route, and the 360px layout.
+9. Rechecked local links, image fallbacks, fonts, PDF loading, the five-paper game route, and responsive layouts.
