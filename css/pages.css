@@ -226,7 +226,7 @@ h2 em {
 .skill-list li {
   padding: 0.35rem 0.5rem;
   border: 2px solid var(--dried-plum);
-  color: var(--ivory);
+  color: var(--dried-plum);
   background: var(--powder-blue);
   font-size: 0.8rem;
   font-weight: 800;
@@ -325,14 +325,34 @@ h2 em {
 }
 
 .project-image-wrap img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   aspect-ratio: 4 / 3;
   border: 2px solid var(--dried-plum);
   object-fit: cover;
 }
 
+.project-image-fallback {
+  position: absolute;
+  inset: 0.7rem;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 2px solid var(--dried-plum);
+  color: var(--dried-plum);
+  background: var(--golden-yellow);
+  font-weight: 700;
+  text-align: center;
+}
+
+.project-image-wrap img.is-missing {
+  display: none;
+}
+
 .project-image-wrap .image-index {
   position: absolute;
+  z-index: 2;
   right: -0.5rem;
   bottom: -0.6rem;
 }
