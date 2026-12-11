@@ -4,6 +4,8 @@ A static, personal portfolio for SITE 1101 (Principles of Information Systems). 
 
 The visual theme uses Ivory `#F7F6D7` for the page background, Dried Plum `#6E1E3B` for text and hard borders, Powder Blue `#A5BDE1` for cards and surfaces, and Golden Yellow `#F9DD8A` for highlights and buttons. Headings use self-hosted Newsreader; body copy and controls use self-hosted DM Sans, both under the SIL Open Font License.
 
+The Projects and Home pages now include Fidan's supplied photographs, and the garden-style Game Resume adds five 4×4 Sudoku challenges before its resume-paper pop-ups, with progress saved in the browser.
+
 ## Run it
 
 Open `index.html` directly in a browser, or serve this folder with any static file server. The game uses classic scripts rather than JavaScript modules so its controls also work from a `file://` URL. The fonts and graphics are stored locally.
@@ -47,7 +49,7 @@ Navigation and footer markup are kept consistent across pages so the site works 
 
 ## Photos and CV
 
-The profile portrait and project screenshots are optional local files. Add the project photos as `assets/img/project1-logic-gates.jpg`, `assets/img/project2-hour-of-ai.jpg`, and `assets/img/project3-robotics.jpg`; the Projects page displays a labeled fallback if one is missing. Replace the three `YOUTUBE_URL_PROJECT_*` values in `projects.html` with each video's full YouTube URL to reveal its link. The game and text-only resume use the locally stored project illustrations.
+The profile and all three project photos are stored locally in `assets/img/` as `profile.jpg`, `project1-logic-gates.jpg`, `project2-hour-of-ai.jpg`, and `project3-robotics.jpg`. The Projects page includes the supplied YouTube links and the game uses these local project images in its accessible text section.
 
 `assets/cv.pdf` is a short factual draft assembled from the details provided for this site. Replace it with Fidan's designed CV when ready.
 
