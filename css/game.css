@@ -134,7 +134,9 @@
   background: var(--ivory);
   font-weight: 900;
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .arrow-controls button:active:not(:disabled) {
@@ -183,7 +185,6 @@
 
 .paper-dialog::backdrop {
   background: rgb(110 30 59 / 45%);
-  backdrop-filter: blur(2px);
 }
 
 .unfolded-paper {
@@ -201,7 +202,7 @@
 }
 
 .paper-dialog[open] .unfolded-paper {
-  animation: unfold-from-ball 420ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation: unfold-from-ball 180ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
 
 .dialog-close-row {
@@ -396,7 +397,6 @@
 
 .sudoku-dialog::backdrop {
   background: rgb(110 30 59 / 45%);
-  backdrop-filter: blur(2px);
 }
 
 .sudoku-panel {

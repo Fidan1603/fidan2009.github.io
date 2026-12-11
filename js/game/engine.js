@@ -14,6 +14,10 @@
 
   if (!canvas || !context || !paperDialog || !sudokuDialog || !world) return;
 
+  canvas.width = world.WIDTH * world.PIXEL_RATIO;
+  canvas.height = world.HEIGHT * world.PIXEL_RATIO;
+  context.setTransform(world.PIXEL_RATIO, 0, 0, world.PIXEL_RATIO, 0, 0);
+
   const solutions = [
     [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]],
     [[2,1,4,3],[4,3,2,1],[1,2,3,4],[3,4,1,2]],
@@ -29,17 +33,23 @@
     [[1,0,2,0],[0,2,0,1],[2,0,1,0],[0,1,0,2]]
   ];
 
-  const player = { ...world.startingPosition };
+  const player = {
+    ...world.startingPosition,
+    ...world.resolvePosition(world.startingPosition.x, world.startingPosition.y)
+  };
   const keys = new Set();
+  const pointerDirections = new Map();
+  const touchDirections = new Map();
   const foundPapers = new Set();
   let activePaper = null;
+  let pendingPaper = null;
   let activeValues = [];
   let selectedCell = null;
   let soundEnabled = false;
   let audioContext = null;
-  let returnFocus = null;
-  let lastTime = performance.now();
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let lastTime = 0;
+  let frameRequest = 0;
+  let lastFacing = player.facing;
 
   try {
     JSON.parse(localStorage.getItem("fidan-five-papers") || "[]").forEach((id) => foundPapers.add(id));
@@ -68,13 +78,45 @@
     countDisplay.textContent = `Papers ${foundPapers.size}/5`;
   }
 
+  function clearInputs() {
+    keys.clear();
+    pointerDirections.clear();
+    touchDirections.clear();
+    player.vx = 0;
+    player.vy = 0;
+    player.moving = false;
+  }
+
+  function stopLoop() {
+    if (frameRequest) cancelAnimationFrame(frameRequest);
+    frameRequest = 0;
+  }
+
+  function canRun() {
+    return !document.hidden && !paperDialog.open && !sudokuDialog.open;
+  }
+
+  function startLoop() {
+    if (frameRequest || !canRun()) return;
+    lastTime = performance.now();
+    frameRequest = requestAnimationFrame(gameLoop);
+  }
+
+  function resumeGame() {
+    if (paperDialog.open || sudokuDialog.open) return;
+    clearInputs();
+    canvas.focus({ preventScroll: true });
+    startLoop();
+  }
+
   function openPaper(paper) {
-    if (paperDialog.open) return;
-    returnFocus = document.activeElement;
+    if (paperDialog.open || sudokuDialog.open) return;
+    clearInputs();
+    stopLoop();
     const final = paper.number === 5;
     dialogContent.innerHTML = `
       <div class="unfolded-paper">
-        <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close paper">Close</button></form>
+        <div class="dialog-close-row"><button class="dialog-close" type="button" aria-label="Close paper">Close</button></div>
         <p class="paper-number-label">Paper ${paper.number} of 5</p>
         <div class="paper-copy">
           <h2 id="dialog-title">${final ? "A note, and a little gift" : "A note unfolds"}</h2>
@@ -86,18 +128,20 @@
         </div>
       </div>`;
     paperDialog.showModal();
-    paperDialog.querySelector(".dialog-close")?.focus();
+    paperDialog.querySelector(".dialog-close").focus();
   }
 
   function openSudoku(paper) {
-    if (sudokuDialog.open) return;
+    if (sudokuDialog.open || paperDialog.open) return;
+    clearInputs();
+    stopLoop();
     activePaper = paper;
-    returnFocus = document.activeElement;
     activeValues = givens[paper.number - 1].map((row) => [...row]);
     sudokuMessage.textContent = "";
     selectedCell = null;
     renderSudoku();
     sudokuDialog.showModal();
+    document.querySelector("#close-sudoku").focus();
   }
 
   function renderSudoku() {
@@ -119,10 +163,6 @@
           cell.textContent = value || "";
         }
         if (selectedCell?.[0] === r && selectedCell?.[1] === c) cell.classList.add("selected");
-        cell.addEventListener("click", () => {
-          selectedCell = [r, c];
-          renderSudoku();
-        });
         gridElement.appendChild(cell);
       });
     });
@@ -162,14 +202,8 @@
     }
     sudokuMessage.textContent = "Well done! You unlocked a paper!";
     playTone(660, 0.18);
-    setTimeout(() => {
-      sudokuDialog.close();
-      foundPapers.add(activePaper.id);
-      saveProgress();
-      updateCounter();
-      openPaper(activePaper);
-      if (foundPapers.size === world.papers.length) statusDisplay.textContent = "Congratulations! You've discovered all five pieces of my story.";
-    }, reduceMotion.matches ? 80 : 700);
+    pendingPaper = activePaper;
+    sudokuDialog.close();
   }
 
   function giveHint() {
@@ -191,6 +225,13 @@
     if (sudokuDialog.open) sudokuDialog.close();
   }
 
+  gridElement.addEventListener("click", (event) => {
+    const cell = event.target.closest(".sudoku-cell");
+    if (!cell || cell.disabled) return;
+    selectedCell = [Number(cell.dataset.row), Number(cell.dataset.col)];
+    renderSudoku();
+  });
+
   document.querySelectorAll("[data-number]").forEach((button) => {
     button.addEventListener("click", () => setSelectedNumber(Number(button.dataset.number)));
   });
@@ -205,73 +246,231 @@
   document.querySelector("#close-sudoku")?.addEventListener("click", closeSudoku);
 
   sudokuDialog.addEventListener("close", () => {
-    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    if (pendingPaper) {
+      const paper = pendingPaper;
+      pendingPaper = null;
+      foundPapers.add(paper.id);
+      saveProgress();
+      updateCounter();
+      if (foundPapers.size === world.papers.length) {
+        statusDisplay.textContent = "Congratulations! You've discovered all five pieces of my story.";
+      }
+      openPaper(paper);
+      return;
+    }
+    resumeGame();
   });
+  sudokuDialog.addEventListener("cancel", clearInputs);
   sudokuDialog.addEventListener("click", (event) => {
     if (event.target === sudokuDialog) closeSudoku();
   });
-
   sudokuDialog.addEventListener("keydown", (event) => {
     if (/^[1-4]$/.test(event.key)) setSelectedNumber(Number(event.key));
     if (event.key === "Backspace" && selectedCell) setSelectedNumber(0);
   });
 
-  paperDialog.addEventListener("close", () => {
-    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
-  });
+  paperDialog.addEventListener("close", resumeGame);
+  paperDialog.addEventListener("cancel", clearInputs);
   paperDialog.addEventListener("click", (event) => {
-    if (event.target === paperDialog) paperDialog.close();
+    if (event.target === paperDialog) {
+      paperDialog.close();
+    } else if (event.target.closest(".dialog-close")) {
+      paperDialog.close();
+    }
   });
 
+  let lastLockedPaper = null;
   function tryTouchPaper() {
     const touched = world.paperAt(player);
-    if (!touched) return;
-    if (touched.number > foundPapers.size + 1) {
-      statusDisplay.textContent = `Find paper ${foundPapers.size + 1} first.`;
+    if (!touched) {
+      lastLockedPaper = null;
       return;
     }
-    if (foundPapers.has(touched.id)) {
-      openPaper(touched);
-    } else {
-      openSudoku(touched);
+    if (foundPapers.has(touched.id)) return;
+    if (touched.number > foundPapers.size + 1) {
+      if (lastLockedPaper !== touched.id) {
+        statusDisplay.textContent = `Find paper ${foundPapers.size + 1} first.`;
+        lastLockedPaper = touched.id;
+      }
+      return;
     }
+    lastLockedPaper = null;
+    openSudoku(touched);
   }
 
-  function move(direction) {
-    if (paperDialog.open || sudokuDialog.open) return;
-    const speed = 1.7;
-    const next = { ...player };
-    if (direction === "up") next.y -= speed;
-    if (direction === "down") next.y += speed;
-    if (direction === "left") next.x -= speed;
-    if (direction === "right") next.x += speed;
-    player.facing = direction;
-    player.moving = true;
-    if (!world.isBlocked(next.x, next.y)) {
-      player.x = next.x; player.y = next.y;
+  const keyDirections = {
+    arrowup: "up", w: "up",
+    arrowdown: "down", s: "down",
+    arrowleft: "left", a: "left",
+    arrowright: "right", d: "right"
+  };
+  const directionKeys = new Set(Object.keys(keyDirections));
+
+  function isDirectionPressed(direction) {
+    for (const key of keys) {
+      if (keyDirections[key] === direction) return true;
+    }
+    for (const activeDirection of pointerDirections.values()) {
+      if (activeDirection === direction) return true;
+    }
+    for (const activeDirection of touchDirections.values()) {
+      if (activeDirection === direction) return true;
+    }
+    return false;
+  }
+
+  function currentDirection() {
+    const x = Number(isDirectionPressed("right")) - Number(isDirectionPressed("left"));
+    const y = Number(isDirectionPressed("down")) - Number(isDirectionPressed("up"));
+    if (!x && !y) return { x: 0, y: 0 };
+    const length = Math.hypot(x, y);
+    return { x: x / length, y: y / length };
+  }
+
+  function updatePlayer(delta) {
+    const direction = currentDirection();
+    const acceleration = 1 - Math.exp(-delta / 0.1);
+    const maxSpeed = 132;
+    player.vx += (direction.x * maxSpeed - player.vx) * acceleration;
+    player.vy += (direction.y * maxSpeed - player.vy) * acceleration;
+
+    const proposedX = player.x + player.vx * delta;
+    const nextX = world.clampPosition(proposedX, player.y).x;
+    if (nextX !== proposedX || world.isBlocked(nextX, player.y)) {
+      player.vx = 0;
+    } else {
+      player.x = nextX;
+    }
+
+    const proposedY = player.y + player.vy * delta;
+    const nextY = world.clampPosition(player.x, proposedY).y;
+    if (nextY !== proposedY || world.isBlocked(player.x, nextY)) {
+      player.vy = 0;
+    } else {
+      player.y = nextY;
+    }
+
+    const speed = Math.hypot(player.vx, player.vy);
+    player.moving = speed > 8;
+    if (!direction.x && !direction.y && !player.moving) {
+      player.vx = 0;
+      player.vy = 0;
+    }
+    if (player.moving) player.walkTime += delta;
+    if (direction.x || direction.y) {
+      if (Math.abs(direction.x) > Math.abs(direction.y)) {
+        player.facing = direction.x < 0 ? "left" : "right";
+      } else if (Math.abs(direction.y) > Math.abs(direction.x)) {
+        player.facing = direction.y < 0 ? "up" : "down";
+      } else {
+        player.facing = lastFacing;
+      }
+      lastFacing = player.facing;
     }
     tryTouchPaper();
   }
 
+  function gameLoop(time) {
+    frameRequest = 0;
+    if (!canRun()) return;
+    const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
+    lastTime = time;
+    updatePlayer(delta);
+    world.drawWorld(context, player, foundPapers, time);
+    if (canRun()) frameRequest = requestAnimationFrame(gameLoop);
+  }
+
   document.addEventListener("keydown", (event) => {
-    if (paperDialog.open || sudokuDialog.open) return;
     const key = event.key.toLowerCase();
-    if (["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"].includes(key)) {
-      event.preventDefault();
+    if (event.key === "Escape") {
+      clearInputs();
+      if (paperDialog.open || sudokuDialog.open) {
+        event.preventDefault();
+        if (paperDialog.open) paperDialog.close();
+        if (sudokuDialog.open) sudokuDialog.close();
+      }
+      return;
+    }
+    if (directionKeys.has(key)) {
+      if (!paperDialog.open && !sudokuDialog.open) event.preventDefault();
+      if (event.repeat || paperDialog.open || sudokuDialog.open) return;
       keys.add(key);
+      lastFacing = keyDirections[key];
+    } else if (event.code === "Space" && document.activeElement === canvas) {
+      event.preventDefault();
     }
   });
 
+  document.addEventListener("keyup", (event) => {
+    keys.delete(event.key.toLowerCase());
+  });
+
+  function releasePointer(pointerId) {
+    pointerDirections.delete(pointerId);
+  }
+
+  function releaseTouch(touchId) {
+    touchDirections.delete(touchId);
+  }
+
   document.querySelectorAll("[data-move]").forEach((button) => {
+    const direction = button.dataset.move;
     button.addEventListener("pointerdown", (event) => {
       event.preventDefault();
-      keys.add(`touch-${button.dataset.move}`);
+      pointerDirections.set(event.pointerId, direction);
+      lastFacing = direction;
     });
-    button.addEventListener("pointerup", () => keys.delete(`touch-${button.dataset.move}`));
-    button.addEventListener("pointerleave", () => keys.delete(`touch-${button.dataset.move}`));
+    button.addEventListener("pointerup", (event) => releasePointer(event.pointerId));
+    button.addEventListener("pointerleave", (event) => releasePointer(event.pointerId));
+    button.addEventListener("pointercancel", (event) => releasePointer(event.pointerId));
+    button.addEventListener("touchstart", (event) => {
+      event.preventDefault();
+      for (const touch of event.changedTouches) touchDirections.set(touch.identifier, direction);
+      lastFacing = direction;
+    }, { passive: false });
+    button.addEventListener("touchend", (event) => {
+      for (const touch of event.changedTouches) releaseTouch(touch.identifier);
+    });
+    button.addEventListener("touchcancel", (event) => {
+      for (const touch of event.changedTouches) releaseTouch(touch.identifier);
+    });
+    button.addEventListener("touchmove", (event) => {
+      const rect = button.getBoundingClientRect();
+      for (const touch of event.changedTouches) {
+        if (touch.clientX < rect.left || touch.clientX > rect.right || touch.clientY < rect.top || touch.clientY > rect.bottom) {
+          releaseTouch(touch.identifier);
+        }
+      }
+    }, { passive: false });
+    button.addEventListener("contextmenu", (event) => event.preventDefault());
+  });
+
+  window.addEventListener("blur", clearInputs);
+  document.addEventListener("visibilitychange", () => {
+    clearInputs();
+    if (document.hidden) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
+  });
+  document.addEventListener("focusin", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.id === "sound-toggle" || !button.matches("[data-move]") ||
+      (!pointerDirections.size && !touchDirections.size)) clearInputs();
+  });
+  canvas.addEventListener("pointerdown", () => canvas.focus({ preventScroll: true }));
+  window.addEventListener("resize", () => {
+    const position = world.resolvePosition(player.x, player.y);
+    player.x = position.x;
+    player.y = position.y;
+    player.vx = 0;
+    player.vy = 0;
   });
 
   soundButton.addEventListener("click", () => {
+    clearInputs();
     soundEnabled = !soundEnabled;
     soundButton.setAttribute("aria-pressed", String(soundEnabled));
     soundButton.textContent = soundEnabled ? "Sound: on" : "Sound: off";
@@ -279,29 +478,21 @@
   });
 
   document.querySelector("#restart-game")?.addEventListener("click", () => {
+    clearInputs();
     foundPapers.clear();
     saveProgress();
     Object.assign(player, world.startingPosition);
+    const position = world.resolvePosition(player.x, player.y);
+    player.x = position.x;
+    player.y = position.y;
+    lastFacing = player.facing;
     updateCounter();
     statusDisplay.textContent = "Game restarted. Touch paper 1 to begin.";
+    world.drawWorld(context, player, foundPapers, performance.now());
+    startLoop();
   });
-
-  function gameLoop(time) {
-    const delta = Math.min((time - lastTime) / 16.67, 2);
-    lastTime = time;
-    let moving = false;
-    if (!paperDialog.open && !sudokuDialog.open) {
-      if (keys.has("arrowup") || keys.has("w") || keys.has("touch-up")) { move("up"); moving = true; }
-      if (keys.has("arrowdown") || keys.has("s") || keys.has("touch-down")) { move("down"); moving = true; }
-      if (keys.has("arrowleft") || keys.has("a") || keys.has("touch-left")) { move("left"); moving = true; }
-      if (keys.has("arrowright") || keys.has("d") || keys.has("touch-right")) { move("right"); moving = true; }
-      player.moving = moving;
-    }
-    world.drawWorld(context, player, foundPapers, time);
-    requestAnimationFrame(gameLoop);
-  }
 
   updateCounter();
   world.drawWorld(context, player, foundPapers, 0);
-  requestAnimationFrame(gameLoop);
+  startLoop();
 })();
