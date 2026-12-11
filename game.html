@@ -49,7 +49,7 @@
       </div>
 
       <div class="game-screen-wrap">
-        <canvas id="game-canvas" width="320" height="208" tabindex="0" aria-label="Pixel-art courtyard with a girl and five numbered, crumpled papers.">Interactive paper-ball scene. The same resume is available below.</canvas>
+        <canvas id="game-canvas" width="480" height="312" tabindex="0" aria-label="Garden courtyard with a young woman and five numbered crumpled papers.">Interactive garden scene. The same resume is available below.</canvas>
       </div>
 
       <div class="game-controls">
@@ -61,12 +61,32 @@
         </div>
         <p class="control-hint"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk</p>
         <p class="bonus-hint">Each crumpled paper opens a short fact.</p>
+        <button id="restart-game" class="restart-game" type="button">Restart game</button>
       </div>
       <noscript><p class="noscript-note">The game needs JavaScript. The same resume is available in the plain page below.</p></noscript>
     </section>
 
     <dialog id="paper-dialog" class="paper-dialog" aria-labelledby="dialog-title">
       <div id="dialog-content"></div>
+    </dialog>
+    <dialog id="sudoku-dialog" class="sudoku-dialog" aria-labelledby="sudoku-title">
+      <div class="sudoku-panel">
+        <button id="close-sudoku" class="dialog-close" type="button" aria-label="Close Sudoku">Close</button>
+        <p class="eyebrow">PAPER CHALLENGE</p>
+        <h2 id="sudoku-title">To see the paper, please solve this first : )</h2>
+        <p class="sudoku-instruction">Each row, column, and 2×2 box must contain 1–4 exactly once.</p>
+        <div id="sudoku-grid" class="sudoku-grid" role="grid" aria-label="4 by 4 Sudoku puzzle"></div>
+        <div class="number-pad" aria-label="Number choices">
+          <button type="button" data-number="1">1</button><button type="button" data-number="2">2</button>
+          <button type="button" data-number="3">3</button><button type="button" data-number="4">4</button>
+        </div>
+        <p id="sudoku-message" class="sudoku-message" role="status" aria-live="polite"></p>
+        <div class="sudoku-actions">
+          <button id="check-sudoku" type="button">Check Answer</button>
+          <button id="hint-sudoku" type="button">Hint</button>
+          <button id="reset-sudoku" type="button">Reset</button>
+        </div>
+      </div>
     </dialog>
 
     <section id="read-resume" class="plain-resume" aria-labelledby="plain-title">
@@ -90,22 +110,22 @@
           <p class="eyebrow">PAPER 03 / PROJECTS</p>
           <h3>Three books from class</h3>
           <div class="plain-book">
-            <img src="assets/img/projects/project1-placeholder.svg" alt="Placeholder illustration for breadboard logic gates">
+            <img src="assets/img/project1-logic-gates.jpg" alt="Breadboard wired with logic gates">
             <div><h4>Logic Gates on a Breadboard</h4><p>I built AND, OR, and NOT gates using a breadboard, jumper wires, resistors, transistors, LEDs, and a power supply. When an LED stayed dark, I learned to check the connected rows and the transistor-as-switch setup.</p><a href="projects.html#project-1">Open the Project 1 write-up</a></div>
           </div>
           <div class="plain-book">
-            <img src="assets/img/projects/project2-placeholder.svg" alt="Placeholder illustration for the Hour of Code visit">
+            <img src="assets/img/project2-hour-of-ai.jpg" alt="Students participating in the Hour of Code activity">
             <div><h4>Hour of Code / Hour of AI</h4><p>We taught algorithm activities at Kalbajar District Full Secondary School No. 18. When students got stuck, working through examples together helped more than definitions alone.</p><a href="projects.html#project-2">Open the Hour of Code write-up</a></div>
           </div>
           <div class="plain-book">
-            <img src="assets/img/projects/project3-placeholder.svg" alt="Placeholder illustration for the LEGO Mindstorms robot">
+            <img src="assets/img/project3-robotics.jpg" alt="LEGO Mindstorms EV3 robotics team project">
             <div><h4>Line-Following Robot</h4><p>Our team of 19 programmed and tested a LEGO Mindstorms EV3. The move blocks drifted, lab time was limited, and I tested the robot and edited the video.</p><a href="projects.html#project-3">Open the Robotics write-up</a></div>
           </div>
         </article>
         <article class="plain-station" id="read-activities">
           <p class="eyebrow">PAPER 04 / CLUBS</p>
           <h3>Clubs and activities</h3>
-          <p>I play Sudoku and mobile games, and I spend time with the AI, Math and Cinema clubs at ADA.</p>
+          <p>I love playing Sudoku, reading books and programming, and I spend time with the AI, Math and Cinema clubs at ADA.</p>
         </article>
         <article class="plain-station" id="read-contact">
           <p class="eyebrow">PAPER 05 / CONTACT</p>
@@ -117,7 +137,7 @@
         <article class="plain-station plain-bonus" id="read-bonus">
           <p class="eyebrow">TUCKED-AWAY NOTE</p>
           <h3>A note I left</h3>
-          <p>Our robotics team lost two of our three lab sessions. We got most of the working robot together during the final 15 minutes.</p>
+          <p>Risk is always better than regret. The cost of never taking a risk is spending the rest of your life wishing you had.</p>
         </article>
       </div>
     </section>

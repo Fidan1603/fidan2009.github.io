@@ -110,8 +110,7 @@
   display: block;
   width: 100%;
   height: auto;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  image-rendering: auto;
 }
 
 .game-controls {
@@ -344,7 +343,7 @@
   width: 105px;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--dried-plum);
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .plain-book h4 {
@@ -364,6 +363,143 @@
 
 .plain-bonus {
   border-left: 8px solid var(--dried-plum);
+}
+
+.restart-game {
+  padding: 0.45rem 0.6rem;
+  border: 2px solid var(--dried-plum);
+  box-shadow: 3px 3px 0 var(--dried-plum);
+  background: var(--ivory);
+  color: var(--dried-plum);
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.restart-game:hover,
+.sudoku-actions button:hover,
+.number-pad button:hover {
+  background: var(--golden-yellow);
+  transform: translateY(-1px);
+}
+
+.sudoku-dialog {
+  width: min(520px, calc(100% - 1rem));
+  max-height: 92vh;
+  overflow: visible;
+  padding: 0;
+  border: 3px solid var(--dried-plum);
+  box-shadow: 8px 8px 0 var(--dried-plum);
+  background: var(--ivory);
+  color: var(--dried-plum);
+}
+
+.sudoku-dialog::backdrop {
+  background: rgb(110 30 59 / 45%);
+  backdrop-filter: blur(2px);
+}
+
+.sudoku-panel {
+  position: relative;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1.2rem;
+  animation: sudoku-open 180ms ease-out both;
+}
+
+.sudoku-panel > .dialog-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  padding: 0.25rem 0.45rem;
+}
+
+.sudoku-panel h2 {
+  max-width: 18ch;
+  padding-right: 4.5rem;
+  font-size: 1.35rem;
+}
+
+.sudoku-instruction,
+.sudoku-message {
+  font-size: 0.85rem;
+}
+
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(48px, 64px));
+  justify-content: center;
+  margin: 1rem auto;
+  border: 3px solid var(--dried-plum);
+  background: var(--dried-plum);
+  gap: 2px;
+}
+
+.sudoku-grid button {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  background: var(--ivory);
+  color: var(--dried-plum);
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.sudoku-grid button:nth-child(4n + 3),
+.sudoku-grid button:nth-child(n + 9):nth-child(-n + 12) {
+  box-shadow: inset 2px 0 var(--dried-plum);
+}
+
+.sudoku-grid button.fixed {
+  background: var(--powder-blue);
+  cursor: default;
+}
+
+.sudoku-grid button.selected {
+  background: var(--golden-yellow);
+  outline: 3px solid var(--dried-plum);
+  outline-offset: -3px;
+}
+
+.sudoku-grid button.incorrect {
+  background: var(--golden-yellow);
+  outline: 3px solid var(--dried-plum);
+  outline-offset: -3px;
+}
+
+.number-pad,
+.sudoku-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.number-pad button,
+.sudoku-actions button {
+  min-width: 52px;
+  min-height: 42px;
+  border: 2px solid var(--dried-plum);
+  box-shadow: 3px 3px 0 var(--dried-plum);
+  background: var(--ivory);
+  color: var(--dried-plum);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.sudoku-message {
+  min-height: 1.4em;
+  margin: 0.8rem 0;
+  text-align: center;
+  font-weight: 800;
+}
+
+@keyframes sudoku-open {
+  from { opacity: 0; transform: scale(.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes paper-count-flip {

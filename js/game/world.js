@@ -1,193 +1,154 @@
 (function () {
-  const TILE = 16;
-  const WORLD_WIDTH = 20;
-  const WORLD_HEIGHT = 13;
-  const styles = getComputedStyle(document.documentElement);
-  const palette = {
-    ivory: styles.getPropertyValue("--ivory").trim(),
-    blue: styles.getPropertyValue("--powder-blue").trim(),
-    plum: styles.getPropertyValue("--dried-plum").trim(),
-    gold: styles.getPropertyValue("--golden-yellow").trim()
-  };
+  const WIDTH = 480;
+  const HEIGHT = 312;
   const papers = [
-    { number: 1, id: "education", x: 3, y: 3, rotation: -0.18, text: "I graduated from School No. 72 and entered ADA University through the DIM exam with 660.1 points." },
-    { number: 2, id: "ada", x: 6, y: 3, rotation: 0.14, text: "I am a first-year Computer Engineering student at ADA University." },
-    { number: 3, id: "breadboard", x: 10, y: 4, rotation: -0.3, text: "For SITE 1101, I built AND, OR, and NOT logic gates on a breadboard. When an LED stayed dark, I checked the connected rows and the transistor-as-switch setup." },
-    { number: 4, id: "hour-of-code", x: 14, y: 7, rotation: 0.22, text: "I helped teach an Hour of Code activity at Kalbajar District Full Secondary School No. 18." },
-    { number: 5, id: "clubs-languages", x: 16, y: 10, rotation: -0.12, text: "I spend time with the AI, Math, and Cinema clubs at ADA. I speak Azerbaijani natively, English at B2, and Russian at A2." }
+    { number: 1, id: "education", x: 78, y: 130, text: "I graduated from School No. 72 and entered ADA University through the DIM exam with 660.1 points." },
+    { number: 2, id: "ada", x: 178, y: 58, text: "I am a first-year Computer Engineering student at ADA University." },
+    { number: 3, id: "breadboard", x: 286, y: 112, text: "In SITE 1101, I built AND, OR, and NOT logic gates on a breadboard. I checked the connected rows and transistor setup when an LED stayed dark." },
+    { number: 4, id: "hour", x: 388, y: 178, text: "I helped teach an Hour of Code activity at Kalbajar District Full Secondary School No. 18." },
+    { number: 5, id: "clubs", x: 320, y: 248, text: "I love Sudoku, reading books and programming. I spend time with the AI, Math and Cinema clubs at ADA. I speak Azerbaijani natively, English B2 and Russian A2." }
   ];
-  const paperShapes = [
-    [[-9,-5],[-5,-10],[0,-7],[6,-9],[10,-3],[7,2],[9,7],[2,9],[-3,6],[-9,8],[-7,1]],
-    [[-8,-7],[-2,-9],[3,-6],[8,-8],[9,-1],[6,4],[8,8],[0,7],[-4,10],[-9,5],[-6,0]],
-    [[-10,-3],[-7,-8],[-1,-6],[4,-10],[9,-5],[7,1],[10,5],[4,9],[-2,7],[-8,9],[-9,2]],
-    [[-7,-9],[-1,-7],[4,-9],[9,-4],[6,1],[9,7],[2,8],[-3,6],[-9,8],[-8,1],[-10,-4]],
-    [[-9,-6],[-4,-9],[1,-6],[7,-9],[10,-2],[6,3],[8,8],[1,7],[-4,10],[-9,5],[-6,0]]
+  const startingPosition = { x: 48, y: 248, facing: "down", moving: false };
+  const obstacles = [
+    { x: 18, y: 20, w: 74, h: 84 }, { x: 374, y: 18, w: 82, h: 92 },
+    { x: 421, y: 220, w: 46, h: 74 }, { x: 205, y: 194, w: 70, h: 48 },
+    { x: 238, y: 18, w: 64, h: 42 }
   ];
-  const startingPosition = { x: 2, y: 6 };
+
+  function ellipse(ctx, x, y, rx, ry, fill) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
 
   function isBlocked(x, y) {
-    return x < 1 || y < 1 || x >= WORLD_WIDTH - 1 || y >= WORLD_HEIGHT - 1;
+    if (x < 18 || y < 18 || x > WIDTH - 18 || y > HEIGHT - 18) return true;
+    return obstacles.some((o) => x > o.x - 12 && x < o.x + o.w + 12 && y > o.y - 12 && y < o.y + o.h + 12);
   }
 
-  function polygon(context, points, fill, stroke = null) {
-    context.beginPath();
-    points.forEach(([x, y], index) => {
-      if (index === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
-    });
-    context.closePath();
-    context.fillStyle = fill;
-    context.fill();
-    if (stroke) {
-      context.strokeStyle = stroke;
-      context.lineWidth = 1.5;
-      context.stroke();
-    }
-  }
-
-  function drawCrumple(context, paper, time, active, foundCount) {
-    const centerX = paper.x * TILE + TILE / 2;
-    const centerY = paper.y * TILE + TILE / 2;
-    const locked = paper.number > foundCount + 1;
-    const isPrize = paper.number === papers.length;
-    const bob = active && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? Math.sin(time / 180) * 1.8
-      : 0;
-    const shape = paperShapes[(paper.number - 1) % paperShapes.length];
-    context.save();
-    context.translate(centerX, centerY + bob);
-    context.rotate(paper.rotation + (active && bob ? Math.sin(time / 250) * 0.04 : 0));
-    if (isPrize) context.scale(1.35, 1.35);
-    if (locked) context.globalAlpha = 0.35;
-
-    context.fillStyle = "rgba(110, 30, 59, 0.2)";
-    context.beginPath();
-    context.ellipse(0, 7, isPrize ? 16 : 12, 4, 0, 0, Math.PI * 2);
-    context.fill();
-
-    if (isPrize) {
-      context.shadowColor = palette.gold;
-      context.shadowBlur = 7;
-    }
-    polygon(context, shape, isPrize ? palette.gold : palette.ivory, palette.plum);
-    context.shadowBlur = 0;
-    polygon(context, [[-7,-4],[-3,-7],[0,-2],[-2,3]], palette.blue);
-    polygon(context, [[1,-6],[6,-5],[4,0],[0,-2]], palette.gold);
-    polygon(context, [[-2,3],[3,0],[7,4],[2,7],[-3,6]], palette.blue);
-    context.strokeStyle = palette.plum;
-    context.lineWidth = 0.8;
-    context.beginPath();
-    context.moveTo(-7, -4);
-    context.lineTo(1, 0);
-    context.lineTo(4, -5);
-    context.moveTo(-2, 3);
-    context.lineTo(3, 0);
-    context.lineTo(2, 7);
-    context.stroke();
-
-    context.rotate(-paper.rotation);
-    const badgeX = isPrize ? 9 : 7;
-    const badgeY = isPrize ? -14 : -12;
-    context.fillStyle = palette.gold;
-    context.fillRect(badgeX - 5, badgeY - 5, 11, 11);
-    context.strokeStyle = palette.plum;
-    context.lineWidth = 1;
-    context.strokeRect(badgeX - 5, badgeY - 5, 11, 11);
-    context.fillStyle = palette.plum;
-    context.font = "bold 9px system-ui, sans-serif";
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    context.fillText(String(paper.number), badgeX + 0.5, badgeY + 0.5);
-    context.restore();
-  }
-
-  function drawGirl(context, player, time) {
-    const moving = player.walkingUntil > time;
-    const frame = moving && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? Math.floor(time / 120) % 2
-      : 0;
-    const px = player.x * TILE;
-    const py = player.y * TILE;
-    const armSwing = frame ? 3 : -3;
-    const legSwing = frame ? -2 : 2;
-    const faceSide = 1;
-
-    context.save();
-    context.translate(px + 8, py + 1);
-    context.scale(player.facing === "left" ? -1 : 1, 1);
-
-    context.fillStyle = "rgba(110, 30, 59, 0.22)";
-    context.beginPath();
-    context.ellipse(0, 15, 7, 2.5, 0, 0, Math.PI * 2);
-    context.fill();
-
-    // Plum silhouette gives each pixel-art body part a crisp outline.
-    context.fillStyle = palette.plum;
-    context.fillRect(-6, -8, 12, 10);
-    context.fillRect(-3, 1, 6, 3);
-    context.fillRect(-5, 3, 10, 9);
-    context.fillRect(-7, 4 + armSwing, 3, 8);
-    context.fillRect(4, 4 - armSwing, 3, 8);
-    context.fillRect(-4 + legSwing, 11, 3, 5);
-    context.fillRect(1 - legSwing, 11, 3, 5);
-    context.fillRect(-5 + legSwing, 15, 4, 2);
-    context.fillRect(1 - legSwing, 15, 4, 2);
-
-    // Hair, skin, dress, arms, legs, and shoes use distinct existing palette colors.
-    context.fillStyle = palette.gold;
-    context.fillRect(-4, -5, 8, 6);
-    context.fillRect(-3, -4, 6, 5);
-    context.fillStyle = palette.blue;
-    context.fillRect(-5, -8, 10, 3);
-    context.fillRect(-6, -6, 3, 6);
-    context.fillRect(3, -6, 3, 5);
-    if (player.facing !== "up") {
-      context.fillRect(faceSide * 1, -2, 1, 1);
-    }
-    context.fillStyle = palette.gold;
-    context.fillRect(-2, 1, 4, 3);
-    context.fillStyle = palette.ivory;
-    context.fillRect(-4, 4, 8, 7);
-    context.fillStyle = palette.gold;
-    context.fillRect(-6, 5 + armSwing, 2, 5);
-    context.fillRect(4, 5 - armSwing, 2, 5);
-    context.fillStyle = palette.gold;
-    context.fillRect(-3 + legSwing, 12, 2, 3);
-    context.fillRect(1 - legSwing, 12, 2, 3);
-    context.fillStyle = palette.plum;
-    context.fillRect(-5 + legSwing, 15, 4, 2);
-    context.fillRect(1 - legSwing, 15, 4, 2);
-    context.fillStyle = palette.ivory;
-    context.fillRect(-4 + legSwing, 15, 2, 1);
-    context.fillRect(2 - legSwing, 15, 2, 1);
-    context.restore();
-  }
-
-  function drawWorld(context, player, foundPapers, time = 0) {
-    context.clearRect(0, 0, WORLD_WIDTH * TILE, WORLD_HEIGHT * TILE);
-    context.fillStyle = palette.ivory;
-    context.fillRect(0, 0, WORLD_WIDTH * TILE, WORLD_HEIGHT * TILE);
-    context.fillStyle = palette.blue;
-    context.fillRect(0, 0, WORLD_WIDTH * TILE, TILE);
-    context.fillRect(0, (WORLD_HEIGHT - 1) * TILE, WORLD_WIDTH * TILE, TILE);
-    context.fillRect(0, 0, TILE, WORLD_HEIGHT * TILE);
-    context.fillRect((WORLD_WIDTH - 1) * TILE, 0, TILE, WORLD_HEIGHT * TILE);
-    context.fillStyle = palette.plum;
-    context.fillRect(4 * TILE, TILE, 8 * TILE, 2);
-    context.fillStyle = palette.gold;
-    context.fillRect(5 * TILE, TILE * 2, 6 * TILE, 1);
-
-    papers.forEach((paper) => {
-      if (!foundPapers.has(paper.id)) {
-        drawCrumple(context, paper, time, paper.number === foundPapers.size + 1, foundPapers.size);
+  function drawGarden(ctx, time) {
+    ctx.fillStyle = "#76966A";
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    ctx.fillStyle = "#89A77B";
+    for (let y = 8; y < HEIGHT; y += 18) {
+      for (let x = y % 36; x < WIDTH; x += 24) {
+        ctx.fillRect(x, y, 1, 6);
+        ctx.fillRect(x + 3, y + 3, 4, 1);
       }
-    });
-    drawGirl(context, player, time);
+    }
+    ctx.fillStyle = "#CDB58A";
+    ctx.beginPath();
+    ctx.moveTo(128, 312); ctx.bezierCurveTo(150, 238, 105, 182, 178, 126);
+    ctx.bezierCurveTo(226, 92, 300, 142, 324, 74); ctx.bezierCurveTo(352, 31, 394, 42, 420, 10);
+    ctx.lineTo(444, 10); ctx.bezierCurveTo(404, 78, 368, 74, 346, 118);
+    ctx.bezierCurveTo(322, 168, 248, 130, 210, 169); ctx.bezierCurveTo(166, 222, 185, 274, 160, 312);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#E1CDA7"; ctx.lineWidth = 2; ctx.setLineDash([7, 9]); ctx.stroke(); ctx.setLineDash([]);
+
+    drawTree(ctx, 58, 50, 1, time);
+    drawTree(ctx, 412, 58, 1.05, time);
+    drawTree(ctx, 450, 258, 0.75, time);
+    drawBush(ctx, 235, 32); drawBush(ctx, 224, 224);
+    drawStone(ctx, 354, 270); drawStone(ctx, 124, 118); drawStone(ctx, 410, 158);
+    [[154,42],[136,214],[344,92],[90,276],[205,154],[274,254],[398,126],[45,184]].forEach((f) => drawFlower(ctx, f[0], f[1], time));
+  }
+
+  function drawTree(ctx, x, y, s, time) {
+    ctx.fillStyle = "#5A3A27";
+    ctx.beginPath(); ctx.roundRect(x - 8 * s, y + 20 * s, 16 * s, 54 * s, 5 * s); ctx.fill();
+    ctx.strokeStyle = "#4B3021"; ctx.lineWidth = 3 * s;
+    ctx.beginPath(); ctx.moveTo(x, y + 28 * s); ctx.lineTo(x - 18 * s, y + 4 * s);
+    ctx.moveTo(x, y + 34 * s); ctx.lineTo(x + 20 * s, y + 8 * s); ctx.stroke();
+    ctx.fillStyle = "#557F50";
+    for (let i = 0; i < 12; i++) {
+      const a = i * 2.4;
+      ellipse(ctx, x + Math.cos(a) * 25 * s, y + Math.sin(a) * 22 * s, 18 * s, 16 * s, i % 2 ? "#557F50" : "#668E5B");
+    }
+  }
+
+  function drawBush(ctx, x, y) {
+    for (let i = 0; i < 5; i++) ellipse(ctx, x + i * 11, y + (i % 2) * 5, 18, 13, i % 2 ? "#557F50" : "#3F6745");
+  }
+
+  function drawStone(ctx, x, y) {
+    ellipse(ctx, x, y + 4, 15, 7, "#67564A");
+    ellipse(ctx, x - 2, y, 12, 7, "#9A8A72");
+  }
+
+  function drawFlower(ctx, x, y, time) {
+    const sway = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.sin(time / 700 + x) * 1.5;
+    ctx.strokeStyle = "#4A733F"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y + 10); ctx.lineTo(x + sway, y - 4); ctx.stroke();
+    for (let i = 0; i < 5; i++) {
+      const a = i * Math.PI * 2 / 5;
+      ellipse(ctx, x + sway + Math.cos(a) * 4, y - 5 + Math.sin(a) * 4, 3.5, 3.5, i % 2 ? "#F9DD8A" : "#A5BDE1");
+    }
+  }
+
+  function drawPaper(ctx, paper, time, active, foundCount) {
+    if (foundCount >= paper.number) return;
+    const locked = paper.number > foundCount + 1;
+    const bob = active && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? Math.sin(time / 220) * 2 : 0;
+    ctx.save(); ctx.translate(paper.x, paper.y + bob); ctx.rotate(paper.number % 2 ? -0.12 : 0.14);
+    ctx.globalAlpha = locked ? 0.55 : 1;
+    ellipse(ctx, 2, 10, 13, 5, "rgba(40,42,28,.28)");
+    ctx.fillStyle = "#F7F6D7"; ctx.strokeStyle = "#6E1E3B"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-13,-7); ctx.lineTo(-5,-12); ctx.lineTo(4,-9); ctx.lineTo(13,-4);
+    ctx.lineTo(9,7); ctx.lineTo(1,11); ctx.lineTo(-10,7); ctx.lineTo(-14,1); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#E2DDBA"; ctx.beginPath(); ctx.moveTo(-5,-12); ctx.lineTo(2,-2); ctx.lineTo(-14,1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#F2EDC8"; ctx.beginPath(); ctx.moveTo(4,-9); ctx.lineTo(2,-2); ctx.lineTo(9,7); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#A98E72"; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(-5,-12); ctx.lineTo(2,-2); ctx.lineTo(13,-4);
+    ctx.moveTo(-14,1); ctx.lineTo(2,-2); ctx.lineTo(1,11); ctx.stroke();
+    ctx.fillStyle = "#F9DD8A"; ctx.strokeStyle = "#6E1E3B";
+    ctx.beginPath(); ctx.arc(10,-10,8,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#6E1E3B"; ctx.font = "bold 11px DM Sans, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(paper.number,10,-10);
+    ctx.restore();
+  }
+
+  function drawGirl(ctx, p, time) {
+    const moving = p.moving && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frame = moving ? Math.floor(time / 170) % 2 : 0;
+    const step = frame ? 5 : -5;
+    ctx.save(); ctx.translate(p.x, p.y);
+    if (p.facing === "left") ctx.scale(-1, 1);
+    ellipse(ctx, 0, 22, 19, 6, "rgba(50,55,38,.30)");
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#51342A"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-7,8); ctx.lineTo(-9+step,19); ctx.moveTo(7,8); ctx.lineTo(9-step,19); ctx.stroke();
+    ctx.fillStyle = "#6E1E3B";
+    ctx.beginPath(); ctx.ellipse(-9+step,21,7,4,0,0,Math.PI*2); ctx.ellipse(9-step,21,7,4,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#A5BDE1"; ctx.strokeStyle = "#6E1E3B"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-12,-1); ctx.quadraticCurveTo(0,8,12,-1); ctx.lineTo(16,10);
+    ctx.quadraticCurveTo(0,20,-16,10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#C99972"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-11,0); ctx.lineTo(-17-step*.35,10); ctx.moveTo(11,0); ctx.lineTo(17+step*.35,10); ctx.stroke();
+    ctx.fillStyle = "#C99972"; ctx.fillRect(-4,-17,8,8);
+    ctx.beginPath(); ctx.ellipse(0,-25,10,12,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#51342A";
+    ctx.beginPath(); ctx.ellipse(0,-29,12,10,Math.PI,0,Math.PI*2); ctx.lineTo(12,-20);
+    ctx.quadraticCurveTo(8,-12,3,-17); ctx.quadraticCurveTo(-7,-12,-12,-21); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-10,-29); ctx.quadraticCurveTo(-16,-19,-12,-9);
+    ctx.lineTo(-7,-12); ctx.lineTo(-5,-22); ctx.fill();
+    ctx.fillStyle = "#51342A";
+    ctx.beginPath(); ctx.arc(-4,-26,1.2,0,Math.PI*2); ctx.arc(4,-26,1.2,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#9B5B50"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0,-22,3.5,.15*Math.PI,.85*Math.PI); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawWorld(ctx, player, foundPapers, time = 0) {
+    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+    drawGarden(ctx, time);
+    papers.forEach((p) => drawPaper(ctx, p, time, p.number === foundPapers.size + 1, foundPapers.size));
+    drawGirl(ctx, player, time);
   }
 
   function paperAt(player) {
-    return papers.find((paper) => paper.x === player.x && paper.y === player.y) || null;
+    return papers.find((p) => Math.hypot(player.x - p.x, player.y - p.y) < 24) || null;
   }
 
-  window.LibraryWorld = { papers, startingPosition, isBlocked, drawWorld, paperAt };
+  window.LibraryWorld = { papers, startingPosition, isBlocked, drawWorld, paperAt, WIDTH, HEIGHT };
 })();
