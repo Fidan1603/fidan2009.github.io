@@ -2,7 +2,7 @@
   const WIDTH = 480;
   const HEIGHT = 312;
   const papers = [
-    { number: 1, id: "education", x: 78, y: 130, text: "I graduated from School No. 72 and entered ADA University through the DIM exam with 660.1 points." },
+    { number: 1, id: "education", x: 78, y: 130, text: "I completed secondary education at School No. 72 and entered ADA University through the DIM exam with 660.1 out of 700." },
     { number: 2, id: "ada", x: 178, y: 58, text: "I am a first-year Computer Engineering student at ADA University." },
     { number: 3, id: "breadboard", x: 286, y: 112, text: "In SITE 1101, I built AND, OR, and NOT logic gates on a breadboard. I checked the connected rows and transistor setup when an LED stayed dark." },
     { number: 4, id: "hour", x: 388, y: 178, text: "I helped teach an Hour of Code activity at Kalbajar District Full Secondary School No. 18." },

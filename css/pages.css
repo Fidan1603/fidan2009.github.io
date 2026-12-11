@@ -172,9 +172,9 @@ h2 em {
 
 .about-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.7fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(230px, 0.7fr);
   align-items: start;
-  gap: clamp(1.5rem, 5vw, 4rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
   padding: 3rem 0;
 }
 
@@ -189,6 +189,18 @@ h2 em {
 
 .education-record {
   border-left: 8px solid var(--dried-plum);
+}
+
+.education-record > p:not(.eyebrow) {
+  margin-bottom: 1.1rem;
+  line-height: 1.65;
+}
+
+.education-record .record-number {
+  position: static;
+  display: block;
+  margin-top: 1.2rem;
+  text-align: right;
 }
 
 .skill-record {
