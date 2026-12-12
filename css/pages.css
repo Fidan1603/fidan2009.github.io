@@ -35,6 +35,50 @@ h2 em {
   margin: 1.7rem 0;
 }
 
+.home-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--dried-plum);
+  box-shadow: 3px 3px 0 var(--dried-plum);
+  background: var(--golden-yellow);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.home-about-arrow {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.home-about-link:hover {
+  background: var(--powder-blue);
+  box-shadow: 2px 2px 0 var(--dried-plum);
+  transform: translate(1px, 1px);
+}
+
+.home-about-link:hover .home-about-arrow {
+  transform: translateX(3px);
+}
+
+.home-about-link:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.project-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 2.5rem auto 1rem;
+}
+
+.project-page-actions .button {
+  min-width: 14rem;
+}
+
 .margin-note {
   max-width: 42ch;
   margin: 2.5rem 0 0;
@@ -503,6 +547,15 @@ h2 em {
     flex-direction: column;
   }
 
+  .project-page-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-page-actions .button {
+    width: 100%;
+  }
+
   .home-index ol {
     flex-direction: column;
     gap: 0.35rem;
@@ -516,5 +569,12 @@ h2 em {
   .project-facts div {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-about-link,
+  .home-about-arrow {
+    transition: none;
   }
 }
