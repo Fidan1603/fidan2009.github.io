@@ -2,28 +2,85 @@
   const WIDTH = 480;
   const HEIGHT = 312;
   const PIXEL_RATIO = Math.min(window.devicePixelRatio || 1, 2);
-  const FOOT_HALF_WIDTH = 5;
+  const FOOT_WIDTH = 8;
   const FOOT_HEIGHT = 6;
-  const WORLD_BOUNDS = { minX: 28, maxX: WIDTH - 28, minY: 72, maxY: HEIGHT - 7 };
+  const BOUNDS = { left: 14, right: WIDTH - 14, top: 28, bottom: HEIGHT - 5 };
   const papers = [
-    { number: 1, id: "education", x: 78, y: 130, text: "I completed secondary education at School No. 72 and entered ADA University through the DIM exam with 660.1 out of 700." },
-    { number: 2, id: "ada", x: 178, y: 58, text: "I am a first-year Computer Engineering student at ADA University." },
-    { number: 3, id: "breadboard", x: 286, y: 112, text: "In SITE 1101, I built AND, OR, and NOT logic gates on a breadboard. I checked the connected rows and transistor setup when an LED stayed dark." },
-    { number: 4, id: "hour", x: 388, y: 178, text: "I helped teach an Hour of Code activity at Kalbajar District Full Secondary School No. 18." },
-    { number: 5, id: "clubs", x: 320, y: 248, text: "Languages: Azerbaijani (Native), English (B2), Russian (A2).\nFuture goal: To pursue a career in Artificial Intelligence Engineering.\nI am always eager to learn, explore new technologies, and collaborate on meaningful projects." }
+    {
+      number: 1,
+      id: "education",
+      label: "PAPER 01 / EDUCATION",
+      x: 92,
+      y: 249,
+      text: "I completed secondary education at School No. 72 and entered ADA University through the DIM exam with 660.1 out of 700. I am a first-year Computer Engineering student.",
+      summary: "I completed secondary education at School No. 72, earned 660.1 out of 700 on the DIM exam, and study Computer Engineering at ADA University."
+    },
+    {
+      number: 2,
+      id: "toolbox",
+      label: "PAPER 02 / TOOLBOX",
+      x: 212,
+      y: 63,
+      text: "Programming, web designing, debugging, troubleshooting, and collaborating.",
+      summary: "My listed skills are programming, web designing, debugging, troubleshooting, and collaborating."
+    },
+    {
+      number: 3,
+      id: "projects",
+      label: "PAPER 03 / PROJECTS",
+      x: 294,
+      y: 140,
+      text: "Logic Gates on a Breadboard: I built AND, OR, and NOT gates using a breadboard, jumper wires, resistors, transistors, LEDs, and a power supply. When an LED stayed dark, I learned to check the connected rows and the transistor-as-switch setup.\n\nHour of Code / Hour of AI: We taught algorithm activities at Kalbajar District Full Secondary School No. 18. When students got stuck, working through examples together helped more than definitions alone.\n\nLine-Following Robot: Our team of 19 programmed and tested a LEGO Mindstorms EV3. Due to technical issues, we lost two of our three scheduled lab sessions. During our final session, the robot only became functional in the last 15 minutes, leaving us with very limited time to complete and test the project. I tested the robot and edited the video.",
+      summary: "I built and tested breadboard logic gates, helped teach algorithm activities, and worked with a team on a LEGO Mindstorms EV3 robot."
+    },
+    {
+      number: 4,
+      id: "clubs",
+      label: "PAPER 04 / CLUBS",
+      x: 384,
+      y: 210,
+      text: "I love playing Sudoku, reading books and programming, and I spend time with the AI, Math and Cinema clubs at ADA.",
+      summary: "I enjoy Sudoku, reading, and programming, and spend time with the AI, Math, and Cinema clubs at ADA."
+    },
+    {
+      number: 5,
+      id: "looking-ahead",
+      label: "PAPER 05 / LOOKING AHEAD",
+      x: 325,
+      y: 287,
+      text: "Languages: Azerbaijani (Native), English (B2), Russian (A2).\n\nFuture goal: To pursue a career in Artificial Intelligence Engineering.\n\nI am always eager to learn, explore new technologies, and collaborate on meaningful projects.",
+      summary: "I speak Azerbaijani, English, and Russian, and hope to pursue Artificial Intelligence Engineering."
+    }
   ];
-  const startingPosition = { x: 48, y: 268, facing: "down", moving: false, vx: 0, vy: 0, walkTime: 0 };
-  const solidRects = [
-    { x: 50, y: 70, w: 16, h: 34 },
-    { x: 403, y: 79, w: 17, h: 39 },
-    { x: 444, y: 273, w: 12, h: 25 },
-    { x: 240, y: 44, w: 15, h: 6 },
-    { x: 228, y: 236, w: 15, h: 6 }
+
+  const startingPosition = {
+    x: 38,
+    y: 273,
+    facing: "right",
+    vx: 0,
+    vy: 0,
+    moving: false,
+    walkTime: 0
+  };
+
+  const trees = [
+    { x: 57, y: 48, scale: 1, trunk: { x: 49, y: 76, w: 16, h: 39 }, base: { x: 43, y: 107, w: 28, h: 10 } },
+    { x: 423, y: 61, scale: 1, trunk: { x: 415, y: 88, w: 16, h: 40 }, base: { x: 409, y: 120, w: 28, h: 10 } },
+    { x: 431, y: 228, scale: 0.9, trunk: { x: 424, y: 252, w: 14, h: 34 }, base: { x: 418, y: 278, w: 26, h: 9 } }
   ];
-  const solidEllipses = [
-    { x: 354, y: 274, rx: 12, ry: 5 },
-    { x: 122, y: 118, rx: 10, ry: 5 },
-    { x: 408, y: 162, rx: 12, ry: 5 }
+  const bushes = [
+    { x: 167, y: 118, w: 42, h: 20 },
+    { x: 261, y: 225, w: 44, h: 22 }
+  ];
+  const stones = [
+    { x: 139, y: 184, w: 28, h: 18 },
+    { x: 348, y: 153, w: 30, h: 19 },
+    { x: 356, y: 257, w: 28, h: 17 }
+  ];
+  const obstacles = [
+    ...trees.flatMap((tree) => [tree.trunk, tree.base]),
+    ...bushes.map((bush) => ({ x: bush.x - 2, y: bush.y - 3, w: bush.w + 4, h: bush.h + 13 })),
+    ...stones.map((stone) => ({ x: stone.x - 2, y: stone.y - 3, w: stone.w + 4, h: stone.h + 7 }))
   ];
 
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,327 +96,376 @@
     ctx.fill();
   }
 
+  function brick(ctx, x, y, w, h, color, edge, stud = true) {
+    ctx.fillStyle = edge;
+    ctx.fillRect(x + 2, y + 3, w, h);
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w - 2, h - 3);
+    ctx.fillStyle = "rgba(255,255,255,.24)";
+    ctx.fillRect(x + 2, y + 1, w - 6, 2);
+    ctx.fillStyle = "rgba(21,19,15,.18)";
+    ctx.fillRect(x + 3, y + h - 5, w - 7, 2);
+    if (stud) {
+      ctx.fillStyle = edge;
+      ctx.fillRect(x + w / 2 - 3, y - 2, 7, 4);
+      ctx.fillStyle = color;
+      ctx.fillRect(x + w / 2 - 3, y - 3, 6, 3);
+      ctx.fillStyle = "rgba(255,255,255,.28)";
+      ctx.fillRect(x + w / 2 - 2, y - 3, 3, 1);
+    }
+  }
+
+  function distanceToSegment(px, py, segment) {
+    const dx = segment.x2 - segment.x1;
+    const dy = segment.y2 - segment.y1;
+    const lengthSquared = dx * dx + dy * dy;
+    const t = lengthSquared ? Math.max(0, Math.min(1, ((px - segment.x1) * dx + (py - segment.y1) * dy) / lengthSquared)) : 0;
+    return Math.hypot(px - (segment.x1 + t * dx), py - (segment.y1 + t * dy));
+  }
+
+  const pathSegments = [
+    { x1: 21, y1: 284, x2: 118, y2: 229 },
+    { x1: 118, y1: 229, x2: 193, y2: 189 },
+    { x1: 193, y1: 189, x2: 292, y2: 168 },
+    { x1: 292, y1: 168, x2: 382, y2: 197 },
+    { x1: 382, y1: 197, x2: 463, y2: 155 }
+  ];
+
+  function drawPath(ctx) {
+    for (let y = 16; y < HEIGHT; y += 14) {
+      for (let x = 0; x < WIDTH; x += 22) {
+        const centerX = x + 11;
+        const centerY = y + 7;
+        if (!pathSegments.some((segment) => distanceToSegment(centerX, centerY, segment) < 20)) continue;
+        const offset = (Math.floor(y / 14) % 2) * 11;
+        brick(ctx, x - offset, y, 22, 14, "#C9AE80", "#A98E67", true);
+      }
+    }
+  }
+
+  function drawTree(ctx, tree) {
+    const { x, y, scale } = tree;
+    const crownColors = ["#5E8B55", "#77A568", "#4F794A", "#86AE70"];
+    const layers = [
+      { x: x - 27 * scale, y: y + 9 * scale, w: 25 * scale },
+      { x: x - 11 * scale, y: y - 5 * scale, w: 29 * scale },
+      { x: x + 8 * scale, y: y + 9 * scale, w: 24 * scale },
+      { x: x - 19 * scale, y: y + 23 * scale, w: 30 * scale },
+      { x: x + 1 * scale, y: y + 23 * scale, w: 27 * scale }
+    ];
+    layers.forEach((layer, index) => {
+      brick(ctx, layer.x, layer.y, layer.w, 18 * scale, crownColors[index % crownColors.length], "#3F6741", true);
+    });
+
+    const trunk = tree.trunk;
+    brick(ctx, trunk.x, trunk.y, trunk.w, 15, "#8D5B3D", "#67432F", true);
+    brick(ctx, trunk.x, trunk.y + 13, trunk.w, 15, "#A06A45", "#67432F", true);
+    brick(ctx, trunk.x, trunk.y + 26, trunk.w, 14, "#8D5B3D", "#67432F", true);
+    brick(ctx, tree.base.x, tree.base.y, tree.base.w, tree.base.h, "#9A6846", "#67432F", true);
+  }
+
+  function drawBush(ctx, bush) {
+    brick(ctx, bush.x, bush.y + 7, bush.w, bush.h, "#5E8B55", "#416B43", true);
+    brick(ctx, bush.x + 7, bush.y, bush.w - 8, bush.h, "#78A568", "#416B43", true);
+  }
+
+  function drawStone(ctx, stone, index) {
+    const colors = ["#928675", "#A39782", "#817768"];
+    brick(ctx, stone.x, stone.y + 4, stone.w, stone.h - 3, colors[index % colors.length], "#645C52", true);
+    brick(ctx, stone.x + 5, stone.y, stone.w - 8, stone.h - 5, "#A89A83", "#645C52", true);
+  }
+
+  function drawFlower(ctx, x, y, petal) {
+    ctx.fillStyle = "#4F794A";
+    ctx.fillRect(x - 1, y + 1, 2, 10);
+    ctx.fillRect(x - 5, y + 5, 5, 2);
+    ctx.fillRect(x + 1, y + 7, 5, 2);
+    const petals = ["#A5BDE1", "#F9DD8A", "#F7F6D7", "#6E1E3B"];
+    const color = petals[petal % petals.length];
+    for (let i = 0; i < 4; i++) {
+      const angle = i * Math.PI / 2;
+      const px = x + Math.round(Math.cos(angle) * 4);
+      const py = y + Math.round(Math.sin(angle) * 4);
+      ctx.fillStyle = "#6E1E3B";
+      ctx.fillRect(px - 2, py - 2, 5, 5);
+      ctx.fillStyle = color;
+      ctx.fillRect(px - 1, py - 2, 4, 4);
+    }
+    ctx.fillStyle = "#F9DD8A";
+    ctx.fillRect(x - 1, y - 1, 3, 3);
+    ctx.fillStyle = "#A98E67";
+    ctx.fillRect(x, y - 2, 2, 2);
+  }
+
+  function drawGarden(ctx) {
+    const grass = ["#78A46D", "#719D67", "#82AA75", "#6B965F"];
+    for (let y = 0; y < HEIGHT; y += 18) {
+      for (let x = 0; x < WIDTH; x += 24) {
+        const color = grass[(Math.floor(x / 24) + Math.floor(y / 18)) % grass.length];
+        ctx.fillStyle = "#4F794A";
+        ctx.fillRect(x + 1, y + 2, 23, 17);
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, 22, 16);
+        ctx.fillStyle = "rgba(255,255,255,.16)";
+        ctx.fillRect(x + 2, y + 1, 18, 2);
+        ctx.fillStyle = "#527C4C";
+        ctx.fillRect(x + 5, y + 5, 5, 2);
+        ctx.fillRect(x + 15, y + 10, 5, 2);
+        ctx.fillStyle = "#94B884";
+        ctx.fillRect(x + 6, y + 4, 3, 2);
+        ctx.fillRect(x + 16, y + 9, 3, 2);
+      }
+    }
+
+    drawPath(ctx);
+    trees.forEach((tree) => drawTree(ctx, tree));
+    bushes.forEach((bush) => drawBush(ctx, bush));
+    stones.forEach((stone, index) => drawStone(ctx, stone, index));
+    [
+      [104, 49, 0], [127, 91, 1], [92, 176, 2], [190, 62, 3],
+      [231, 95, 1], [242, 190, 0], [324, 76, 2], [322, 222, 3],
+      [402, 151, 0], [447, 198, 1], [188, 271, 2], [75, 294, 3]
+    ].forEach(([x, y, color]) => drawFlower(ctx, x, y, color));
+  }
+
   function isBlocked(x, y) {
-    if (x < WORLD_BOUNDS.minX || x > WORLD_BOUNDS.maxX || y < WORLD_BOUNDS.minY || y > WORLD_BOUNDS.maxY) return true;
-    const footLeft = x - FOOT_HALF_WIDTH;
-    const footRight = x + FOOT_HALF_WIDTH;
+    const footLeft = x - FOOT_WIDTH / 2;
+    const footRight = x + FOOT_WIDTH / 2;
     const footTop = y - FOOT_HEIGHT;
     const footBottom = y;
-
-    if (solidRects.some((rect) =>
+    if (footLeft < BOUNDS.left || footRight > BOUNDS.right || footTop < BOUNDS.top || footBottom > BOUNDS.bottom) return true;
+    return obstacles.some((rect) =>
       footRight > rect.x && footLeft < rect.x + rect.w &&
       footBottom > rect.y && footTop < rect.y + rect.h
-    )) return true;
-
-    const footCenterY = y - FOOT_HEIGHT / 2;
-    return solidEllipses.some((stone) => {
-      const dx = (x - stone.x) / (stone.rx + FOOT_HALF_WIDTH);
-      const dy = (footCenterY - stone.y) / (stone.ry + FOOT_HEIGHT / 2);
-      return dx * dx + dy * dy < 1;
-    });
+    );
   }
 
   function clampPosition(x, y) {
     return {
-      x: Math.max(WORLD_BOUNDS.minX, Math.min(WORLD_BOUNDS.maxX, x)),
-      y: Math.max(WORLD_BOUNDS.minY, Math.min(WORLD_BOUNDS.maxY, y))
+      x: Math.max(BOUNDS.left + FOOT_WIDTH / 2, Math.min(BOUNDS.right - FOOT_WIDTH / 2, x)),
+      y: Math.max(BOUNDS.top + FOOT_HEIGHT, Math.min(BOUNDS.bottom, y))
     };
   }
 
   function resolvePosition(x, y) {
     const clamped = clampPosition(x, y);
     if (!isBlocked(clamped.x, clamped.y)) return clamped;
-
-    let nearest = { ...startingPosition };
-    let nearestDistance = Infinity;
-    for (let candidateY = WORLD_BOUNDS.minY; candidateY <= WORLD_BOUNDS.maxY; candidateY += 2) {
-      for (let candidateX = WORLD_BOUNDS.minX; candidateX <= WORLD_BOUNDS.maxX; candidateX += 2) {
-        if (isBlocked(candidateX, candidateY)) continue;
-        const distance = (candidateX - x) ** 2 + (candidateY - y) ** 2;
-        if (distance < nearestDistance) {
-          nearest = { x: candidateX, y: candidateY };
-          nearestDistance = distance;
+    const maxRadius = Math.max(WIDTH, HEIGHT);
+    for (let radius = 2; radius <= maxRadius; radius += 2) {
+      for (let offset = -radius; offset <= radius; offset += 2) {
+        const candidates = [
+          [x + offset, y - radius],
+          [x + offset, y + radius],
+          [x - radius, y + offset],
+          [x + radius, y + offset]
+        ];
+        for (const [candidateX, candidateY] of candidates) {
+          const candidate = clampPosition(candidateX, candidateY);
+          if (!isBlocked(candidate.x, candidate.y)) return candidate;
         }
       }
     }
-    return nearest;
+    return { x: startingPosition.x, y: startingPosition.y };
   }
 
-  function drawGarden(ctx) {
-    ctx.fillStyle = "#76966A";
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    ctx.fillStyle = "#89A77B";
-    for (let y = 8; y < HEIGHT; y += 18) {
-      for (let x = y % 36; x < WIDTH; x += 24) {
-        ctx.fillRect(x, y, 1, 6);
-        ctx.fillRect(x + 3, y + 3, 4, 1);
-      }
-    }
-    ctx.fillStyle = "#CDB58A";
-    ctx.beginPath();
-    ctx.moveTo(128, 312); ctx.bezierCurveTo(150, 238, 105, 182, 178, 126);
-    ctx.bezierCurveTo(226, 92, 300, 142, 324, 74); ctx.bezierCurveTo(352, 31, 394, 42, 420, 10);
-    ctx.lineTo(444, 10); ctx.bezierCurveTo(404, 78, 368, 74, 346, 118);
-    ctx.bezierCurveTo(322, 168, 248, 130, 210, 169); ctx.bezierCurveTo(166, 222, 185, 274, 160, 312);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#E1CDA7"; ctx.lineWidth = 2; ctx.setLineDash([7, 9]); ctx.stroke(); ctx.setLineDash([]);
-
-    drawTree(ctx, 58, 50, 1);
-    drawTree(ctx, 412, 58, 1.05);
-    drawTree(ctx, 450, 258, 0.75);
-    drawBush(ctx, 235, 32); drawBush(ctx, 224, 224);
-    drawStone(ctx, 354, 270); drawStone(ctx, 124, 118); drawStone(ctx, 410, 158);
-    [[154,42],[136,214],[344,92],[90,276],[205,154],[274,254],[398,126],[45,184]].forEach((f) => drawFlower(ctx, f[0], f[1]));
-  }
-
-  function drawTree(ctx, x, y, s) {
-    ctx.fillStyle = "#5A3A27";
-    ctx.beginPath(); ctx.roundRect(x - 8 * s, y + 20 * s, 16 * s, 54 * s, 5 * s); ctx.fill();
-    ctx.strokeStyle = "#4B3021"; ctx.lineWidth = 3 * s;
-    ctx.beginPath(); ctx.moveTo(x, y + 28 * s); ctx.lineTo(x - 18 * s, y + 4 * s);
-    ctx.moveTo(x, y + 34 * s); ctx.lineTo(x + 20 * s, y + 8 * s); ctx.stroke();
-    ctx.fillStyle = "#557F50";
-    for (let i = 0; i < 12; i++) {
-      const a = i * 2.4;
-      ellipse(ctx, x + Math.cos(a) * 25 * s, y + Math.sin(a) * 22 * s, 18 * s, 16 * s, i % 2 ? "#557F50" : "#668E5B");
-    }
-  }
-
-  function drawBush(ctx, x, y) {
-    for (let i = 0; i < 5; i++) ellipse(ctx, x + i * 11, y + (i % 2) * 5, 18, 13, i % 2 ? "#557F50" : "#3F6745");
-  }
-
-  function drawStone(ctx, x, y) {
-    ellipse(ctx, x, y + 4, 15, 7, "#67564A");
-    ellipse(ctx, x - 2, y, 12, 7, "#9A8A72");
-  }
-
-  function drawFlower(ctx, x, y) {
-    ctx.strokeStyle = "#4A733F"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x, y + 10); ctx.lineTo(x, y - 4); ctx.stroke();
-    for (let i = 0; i < 5; i++) {
-      const a = i * Math.PI * 2 / 5;
-      ellipse(ctx, x + Math.cos(a) * 4, y - 5 + Math.sin(a) * 4, 3.5, 3.5, i % 2 ? "#F9DD8A" : "#A5BDE1");
-    }
-  }
-
-  function drawPaper(ctx, paper, time, active, foundPapers) {
+  function drawPaper(ctx, paper, time, foundPapers) {
     if (foundPapers.has(paper.id)) return;
-    const foundCount = foundPapers.size;
-    const locked = paper.number > foundCount + 1;
-    const bob = active && !reduceMotion ? Math.sin(time / 220) * 2 : 0;
-    ctx.save(); ctx.translate(paper.x, paper.y + bob); ctx.rotate(paper.number % 2 ? -0.12 : 0.14);
-    ctx.globalAlpha = locked ? 0.55 : 1;
-    ellipse(ctx, 2, 10, 13, 5, "rgba(40,42,28,.28)");
-    ctx.fillStyle = "#F7F6D7"; ctx.strokeStyle = "#6E1E3B"; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(-13,-7); ctx.lineTo(-5,-12); ctx.lineTo(4,-9); ctx.lineTo(13,-4);
-    ctx.lineTo(9,7); ctx.lineTo(1,11); ctx.lineTo(-10,7); ctx.lineTo(-14,1); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#E2DDBA"; ctx.beginPath(); ctx.moveTo(-5,-12); ctx.lineTo(2,-2); ctx.lineTo(-14,1); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#F2EDC8"; ctx.beginPath(); ctx.moveTo(4,-9); ctx.lineTo(2,-2); ctx.lineTo(9,7); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#A98E72"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(-5,-12); ctx.lineTo(2,-2); ctx.lineTo(13,-4);
-    ctx.moveTo(-14,1); ctx.lineTo(2,-2); ctx.lineTo(1,11); ctx.stroke();
-    ctx.fillStyle = "#F9DD8A"; ctx.strokeStyle = "#6E1E3B";
-    ctx.beginPath(); ctx.arc(10,-10,8,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#6E1E3B"; ctx.font = "bold 11px DM Sans, sans-serif";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(paper.number,10,-10);
+    const bob = reduceMotion ? 0 : Math.sin(time / 240 + paper.number) * 1.5;
+    ctx.save();
+    ctx.translate(paper.x, paper.y + bob);
+    ctx.rotate(paper.number % 2 ? -0.12 : 0.13);
+    ellipse(ctx, 2, 9, 12, 4, "rgba(21,19,15,.24)");
+    ctx.fillStyle = "#F7F6D7";
+    ctx.strokeStyle = "#6E1E3B";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-12, -6); ctx.lineTo(-5, -12); ctx.lineTo(3, -9); ctx.lineTo(12, -4);
+    ctx.lineTo(9, 7); ctx.lineTo(1, 10); ctx.lineTo(-10, 7); ctx.lineTo(-13, 1);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#E8E2BF";
+    ctx.beginPath(); ctx.moveTo(-5, -12); ctx.lineTo(2, -2); ctx.lineTo(-13, 1); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(3, -9); ctx.lineTo(2, -2); ctx.lineTo(9, 7); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#A98E67";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(-5, -12); ctx.lineTo(2, -2); ctx.lineTo(12, -4); ctx.moveTo(-13, 1); ctx.lineTo(2, -2); ctx.lineTo(1, 10); ctx.stroke();
+    ctx.fillStyle = "#F9DD8A";
+    ctx.strokeStyle = "#6E1E3B";
+    ctx.beginPath(); ctx.arc(9, -10, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#6E1E3B";
+    ctx.font = "bold 11px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(paper.number), 9, -10);
     ctx.restore();
   }
 
-  const SPRITE_WIDTH = 56;
-  const SPRITE_HEIGHT = 76;
-  const WALK_SWING = [-3, 0, 3, 0];
-  const WALK_BOB = [0, 1, 2, 1];
+  const SPRITE_WIDTH = 52;
+  const SPRITE_HEIGHT = 72;
+  const gait = [-3, -1, 2, 3, 1, -2];
 
-  function strokeLimb(ctx, x1, y1, x2, y2, color, width) {
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "#6E1E3B";
-    ctx.lineWidth = width + 2;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  function outlinedBox(ctx, x, y, w, h, fill, highlight = "#FFFFFF") {
+    ctx.fillStyle = "#6E1E3B";
+    ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = highlight;
+    ctx.fillRect(x + 2, y + 1, Math.max(1, w - 5), 2);
+    ctx.fillStyle = "rgba(21,19,15,.2)";
+    ctx.fillRect(x + 2, y + h - 3, Math.max(1, w - 4), 2);
   }
 
-  function drawGirlFrame(ctx, direction, pose) {
-    const walking = pose < 4;
-    const swing = walking ? WALK_SWING[pose] : 0;
-    const hairSway = walking ? swing * 0.35 : 0;
-    const plum = "#6E1E3B";
-    const hair = "#51342A";
+  function drawAvatarFrame(ctx, direction, frame) {
+    const walking = frame < 6;
+    const swing = walking ? gait[frame] : 0;
+    const bob = walking ? (frame % 3 === 1 ? 1 : 0) : 0;
+    const hairSway = walking ? Math.round(swing / 2) : 0;
     const skin = "#C99972";
+    const hair = "#51342A";
+    const outfit = "#A5BDE1";
+    const back = direction === "back";
+    const side = direction === "left" || direction === "right";
 
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
+    ctx.save();
+    ctx.translate(0, bob);
+    ctx.imageSmoothingEnabled = false;
 
     ctx.fillStyle = hair;
-    ctx.strokeStyle = plum;
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#6E1E3B";
+    ctx.lineWidth = 2;
+    ctx.fillRect(15 + hairSway, 13, 22, 25);
+    ctx.strokeRect(15 + hairSway, 13, 22, 25);
+    ctx.fillRect((direction === "left" ? 11 : 33) + hairSway, 19, 8, 16);
+    ctx.strokeRect((direction === "left" ? 11 : 33) + hairSway, 19, 8, 16);
+
+    outlinedBox(ctx, 19 + swing, 50, 7, 15, skin);
+    outlinedBox(ctx, 27 - swing, 50, 7, 15, skin);
+    outlinedBox(ctx, 17 + swing, 63, 11, 6, "#6E1E3B", "#A5BDE1");
+    outlinedBox(ctx, 26 - swing, 63, 11, 6, "#6E1E3B", "#A5BDE1");
+
+    outlinedBox(ctx, 17, 26, 18, 20, outfit);
+    outlinedBox(ctx, 14, 43, 24, 12, "#6E1E3B", "#A5BDE1");
+    ctx.fillStyle = "#F9DD8A";
+    ctx.fillRect(16, 43, 20, 2);
+    ctx.fillStyle = "#6E1E3B";
+    ctx.fillRect(25, 43, 3, 3);
+
+    outlinedBox(ctx, 12 - swing, 27, 7, 11, outfit);
+    outlinedBox(ctx, 35 + swing, 27, 7, 11, outfit);
+    outlinedBox(ctx, 12 - swing, 36, 7, 7, skin);
+    outlinedBox(ctx, 35 + swing, 36, 7, 7, skin);
+    outlinedBox(ctx, 23, 22, 8, 7, skin);
+
+    ctx.fillStyle = "#C99972";
+    ctx.strokeStyle = "#6E1E3B";
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(18, 19);
-    ctx.quadraticCurveTo(12, 31, 17 + hairSway, 43);
-    ctx.quadraticCurveTo(24, 39, 23, 30);
-    ctx.moveTo(36, 18);
-    ctx.quadraticCurveTo(45 + hairSway, 26, 40 + hairSway, 40);
-    ctx.quadraticCurveTo(34, 37, 34, 28);
+    ctx.roundRect(17, 4, 20, 20, 4);
     ctx.fill();
     ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(40 + hairSway, 25, 5, 7, 0.25, 0, Math.PI * 2);
-    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#E1B18D";
+    ctx.fillRect(19, 6, 7, 3);
 
-    strokeLimb(ctx, 23, 49, 22 + swing, 68, skin, 5);
-    strokeLimb(ctx, 33, 49, 34 - swing, 68, skin, 5);
-    ctx.fillStyle = plum;
-    ctx.strokeStyle = plum;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(21 + swing, 70, 6, 3.5, -0.15, 0, Math.PI * 2);
-    ctx.ellipse(35 - swing, 70, 6, 3.5, 0.15, 0, Math.PI * 2);
-    ctx.fill(); ctx.stroke();
-
-    ctx.fillStyle = "#A5BDE1";
-    ctx.strokeStyle = plum;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(20, 29);
-    ctx.quadraticCurveTo(28, 25, 36, 29);
-    ctx.lineTo(39, 49);
-    ctx.quadraticCurveTo(28, 55, 17, 49);
-    ctx.closePath();
-    ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = "#F9DD8A";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(19, 43); ctx.quadraticCurveTo(28, 46, 37, 43); ctx.stroke();
-
-    strokeLimb(ctx, 20, 32, 17 - swing * 0.45, 44, skin, 4);
-    strokeLimb(ctx, 36, 32, 39 + swing * 0.45, 44, skin, 4);
-    ctx.fillStyle = "#F7F6D7";
-    ctx.strokeStyle = plum;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.ellipse(20, 31, 4, 3, -0.3, 0, Math.PI * 2);
-    ctx.ellipse(36, 31, 4, 3, 0.3, 0, Math.PI * 2);
-    ctx.fill(); ctx.stroke();
-
-    ctx.fillStyle = skin;
-    ctx.strokeStyle = plum;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(24, 20, 8, 12, 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(28, 15, 9, 8.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-    if (direction === "back") {
-      ctx.fillStyle = hair;
-      ctx.strokeStyle = plum;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.ellipse(28, 15, 9, 8.5, 0, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-    } else {
-      ctx.fillStyle = plum;
-      if (direction === "side") {
-        ctx.beginPath(); ctx.arc(24, 14, 1.5, 0, Math.PI * 2); ctx.fill();
+    if (!back) {
+      ctx.fillStyle = "#6E1E3B";
+      if (side) {
+        const eyeX = direction === "left" ? 21 : 31;
+        ctx.fillRect(eyeX, 13, 3, 3);
         ctx.fillStyle = "#F7F6D7";
-        ctx.beginPath(); ctx.arc(24.4, 13.5, 0.55, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(eyeX + 1, 13, 1, 1);
         ctx.strokeStyle = "#6E1E3B";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(23, 20); ctx.lineTo(20, 22); ctx.lineTo(24, 22); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(23, 23); ctx.quadraticCurveTo(25, 24, 27, 22.5); ctx.stroke();
-      } else {
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(23, 10); ctx.lineTo(25, 9);
-        ctx.moveTo(31, 9); ctx.lineTo(33, 10);
+        ctx.moveTo(eyeX, 19); ctx.lineTo(eyeX + 3, 20);
+        ctx.moveTo(eyeX - 1, 11); ctx.lineTo(eyeX + 2, 10);
         ctx.stroke();
-        ctx.fillStyle = plum;
-        ctx.beginPath(); ctx.arc(24, 13, 1.5, 0, Math.PI * 2); ctx.arc(32, 13, 1.5, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillRect(21, 12, 3, 4);
+        ctx.fillRect(30, 12, 3, 4);
         ctx.fillStyle = "#F7F6D7";
-        ctx.beginPath(); ctx.arc(24.3, 12.6, 0.55, 0, Math.PI * 2); ctx.arc(32.3, 12.6, 0.55, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(22, 12, 1, 1);
+        ctx.fillRect(31, 12, 1, 1);
         ctx.strokeStyle = "#6E1E3B";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(28, 15); ctx.lineTo(27, 18); ctx.lineTo(29, 18); ctx.stroke();
-        ctx.beginPath(); ctx.arc(28, 20, 3, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(20, 10); ctx.lineTo(24, 9);
+        ctx.moveTo(30, 9); ctx.lineTo(34, 10);
+        ctx.moveTo(26, 16); ctx.lineTo(25, 19); ctx.lineTo(28, 19);
+        ctx.moveTo(24, 21); ctx.lineTo(27, 22); ctx.lineTo(30, 21);
+        ctx.stroke();
       }
     }
 
     ctx.fillStyle = hair;
-    ctx.strokeStyle = plum;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    if (direction === "back") {
-      ctx.ellipse(28, 14, 9, 10, 0, Math.PI, Math.PI * 2);
-      ctx.lineTo(37, 18); ctx.quadraticCurveTo(28, 22, 19, 18); ctx.closePath();
-    } else if (direction === "side") {
-      ctx.ellipse(28, 13, 9, 10, 0, Math.PI, Math.PI * 2);
-      ctx.lineTo(37, 16); ctx.quadraticCurveTo(31, 11, 24, 18); ctx.lineTo(19, 21); ctx.closePath();
-    } else {
-      ctx.ellipse(28, 13, 9, 10, 0, Math.PI, Math.PI * 2);
-      ctx.lineTo(37, 17); ctx.quadraticCurveTo(34, 19, 30, 17);
-      ctx.lineTo(28, 20); ctx.lineTo(25, 17); ctx.quadraticCurveTo(22, 19, 19, 17); ctx.closePath();
-    }
-    ctx.fill(); ctx.stroke();
     ctx.strokeStyle = "#6E1E3B";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(20, 8); ctx.quadraticCurveTo(23, 4, 26, 5);
-    ctx.moveTo(31, 5); ctx.quadraticCurveTo(35, 5, 37, 9);
-    ctx.stroke();
+    ctx.lineWidth = 2;
+    if (back) {
+      ctx.fillRect(17, 4, 20, 11);
+      ctx.fillRect(17, 13, 5, 8);
+      ctx.fillRect(32, 13, 5, 8);
+      ctx.fillRect(20, 20, 14, 5);
+    } else if (side) {
+      ctx.fillRect(17, 4, 20, 8);
+      ctx.fillRect(direction === "left" ? 17 : 30, 10, 9, 7);
+      ctx.fillRect(direction === "left" ? 17 : 33, 14, 5, 5);
+      ctx.fillRect(15 + hairSway, 6, 6, 8);
+    } else {
+      ctx.fillRect(17, 4, 20, 8);
+      ctx.fillRect(17, 9, 6, 7);
+      ctx.fillRect(23, 11, 4, 6);
+      ctx.fillRect(28, 10, 4, 7);
+      ctx.fillRect(32, 9, 5, 7);
+      ctx.fillRect(15 + hairSway, 6, 6, 8);
+    }
+    ctx.restore();
   }
 
-  function createSpriteFrame(direction, pose) {
+  function createSprite(direction, frame) {
     const sprite = document.createElement("canvas");
     sprite.width = SPRITE_WIDTH * PIXEL_RATIO;
     sprite.height = SPRITE_HEIGHT * PIXEL_RATIO;
     const spriteContext = sprite.getContext("2d");
     spriteContext.scale(PIXEL_RATIO, PIXEL_RATIO);
-    drawGirlFrame(spriteContext, direction, pose);
+    spriteContext.imageSmoothingEnabled = false;
+    drawAvatarFrame(spriteContext, direction, frame);
     return sprite;
   }
 
-  const spriteFrames = {
-    front: Array.from({ length: 5 }, (_, pose) => createSpriteFrame("front", pose)),
-    back: Array.from({ length: 5 }, (_, pose) => createSpriteFrame("back", pose)),
-    side: Array.from({ length: 5 }, (_, pose) => createSpriteFrame("side", pose))
-  };
-
-  const backgroundCanvas = document.createElement("canvas");
-  backgroundCanvas.width = WIDTH * PIXEL_RATIO;
-  backgroundCanvas.height = HEIGHT * PIXEL_RATIO;
-  const backgroundContext = backgroundCanvas.getContext("2d");
+  const sprites = Object.fromEntries(
+    ["front", "back", "left", "right"].map((direction) => [
+      direction,
+      Array.from({ length: 7 }, (_, frame) => createSprite(direction, frame))
+    ])
+  );
+  const background = document.createElement("canvas");
+  background.width = WIDTH * PIXEL_RATIO;
+  background.height = HEIGHT * PIXEL_RATIO;
+  const backgroundContext = background.getContext("2d");
   backgroundContext.scale(PIXEL_RATIO, PIXEL_RATIO);
   drawGarden(backgroundContext);
 
   function drawGirl(ctx, player, time) {
     const walking = player.moving && !reduceMotion;
-    const pose = walking ? Math.floor(player.walkTime / 0.11) % 4 : 4;
-    const facing = player.facing === "up" ? "back" : player.facing === "down" ? "front" : "side";
-    const idleBreath = !walking && !reduceMotion ? Math.sin(time / 700) : 0;
-    const drawX = Math.round(player.x * PIXEL_RATIO) / PIXEL_RATIO;
-    const bodyBob = walking ? WALK_BOB[pose] : idleBreath;
-    const drawY = Math.round((player.y - SPRITE_HEIGHT + bodyBob) * PIXEL_RATIO) / PIXEL_RATIO;
-    const shadowY = Math.round(player.y * PIXEL_RATIO) / PIXEL_RATIO + 1;
-
-    ellipse(ctx, drawX, shadowY, 13, 4, "rgba(50,55,38,.20)");
-    ellipse(ctx, drawX, shadowY, 8, 2, "rgba(50,55,38,.12)");
+    const frame = walking ? Math.floor(player.walkTime / 0.095) % 6 : 6;
+    const direction = player.facing;
+    const bodyBob = walking ? (frame % 3 === 1 ? 1 : 0) : (!reduceMotion ? Math.sin(time / 700) : 0);
+    const x = Math.round(player.x * PIXEL_RATIO) / PIXEL_RATIO;
+    const y = Math.round((player.y - SPRITE_HEIGHT + bodyBob) * PIXEL_RATIO) / PIXEL_RATIO;
+    ellipse(ctx, x, player.y + 1, 13, 4, "rgba(21,19,15,.2)");
     ctx.save();
-    ctx.translate(drawX, drawY);
-    if (player.facing === "right") ctx.scale(-1, 1);
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(spriteFrames[facing][pose], -SPRITE_WIDTH / 2, 0, SPRITE_WIDTH, SPRITE_HEIGHT);
+    ctx.drawImage(sprites[direction][frame], x - SPRITE_WIDTH / 2, y, SPRITE_WIDTH, SPRITE_HEIGHT);
     ctx.restore();
   }
 
   function drawWorld(ctx, player, foundPapers, time = 0) {
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
-    ctx.drawImage(backgroundCanvas, 0, 0, WIDTH, HEIGHT);
-    papers.forEach((paper) => {
-      drawPaper(ctx, paper, time, paper.number === foundPapers.size + 1, foundPapers);
-    });
+    ctx.drawImage(background, 0, 0, WIDTH, HEIGHT);
+    papers.forEach((paper) => drawPaper(ctx, paper, time, foundPapers));
     drawGirl(ctx, player, time);
   }
 
   function paperAt(player) {
-    return papers.find((paper) => Math.hypot(player.x - paper.x, player.y - paper.y) < 24) || null;
+    return papers.find((paper) => Math.hypot(player.x - paper.x, player.y - paper.y) < 20) || null;
   }
 
   window.LibraryWorld = {
