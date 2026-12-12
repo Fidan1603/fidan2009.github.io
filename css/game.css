@@ -247,6 +247,40 @@
   max-width: 62ch;
 }
 
+.paper-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  margin: 0.2rem 0 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid var(--dried-plum);
+  box-shadow: 3px 3px 0 var(--dried-plum);
+  color: var(--dried-plum);
+  background: var(--ivory);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--powder-blue);
+  text-underline-offset: 0.2em;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.paper-github-link svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+.paper-github-link:hover {
+  background: var(--powder-blue);
+  box-shadow: 2px 2px 0 var(--dried-plum);
+  transform: translate(1px, 1px);
+}
+
+.plain-station .paper-github-link {
+  margin-top: 0.25rem;
+}
+
 .bonus-note {
   margin: 1.2rem auto;
   padding: 0.8rem;
@@ -573,7 +607,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .paper-dialog[open] .unfolded-paper,
-  .tulip-flowers {
+  .tulip-flowers,
+  .paper-github-link {
     animation: none;
+    transition: none;
   }
 }

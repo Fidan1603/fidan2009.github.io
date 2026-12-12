@@ -10,7 +10,7 @@
     { number: 2, id: "ada", x: 178, y: 58, text: "I am a first-year Computer Engineering student at ADA University." },
     { number: 3, id: "breadboard", x: 286, y: 112, text: "In SITE 1101, I built AND, OR, and NOT logic gates on a breadboard. I checked the connected rows and transistor setup when an LED stayed dark." },
     { number: 4, id: "hour", x: 388, y: 178, text: "I helped teach an Hour of Code activity at Kalbajar District Full Secondary School No. 18." },
-    { number: 5, id: "clubs", x: 320, y: 248, text: "I love Sudoku, reading books and programming. I spend time with the AI, Math and Cinema clubs at ADA. I speak Azerbaijani natively, English B2 and Russian A2." }
+    { number: 5, id: "clubs", x: 320, y: 248, text: "Languages: Azerbaijani (Native), English (B2), Russian (A2).\nFuture goal: To pursue a career in Artificial Intelligence Engineering.\nI am always eager to learn, explore new technologies, and collaborate on meaningful projects." }
   ];
   const startingPosition = { x: 48, y: 268, facing: "down", moving: false, vx: 0, vy: 0, walkTime: 0 };
   const solidRects = [

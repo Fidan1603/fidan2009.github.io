@@ -21,7 +21,7 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
-        <a class="home-about-link" href="about.html">About<span class="home-about-arrow" aria-hidden="true">→</span></a>
+        <a href="about.html">About</a>
         <a href="projects.html">Projects</a>
         <a href="game.html">Game resume</a>
       </nav>
@@ -32,7 +32,10 @@
     <section class="home-intro page-wrap" aria-labelledby="home-title">
       <div class="home-copy">
         <p class="eyebrow"><span class="stamp-mark">SITE 1101</span> NOTEBOOK ENTRY 01</p>
-        <h1 id="home-title" class="kinetic-title">A robot can <em>drift</em>. I wrote that down.</h1>
+        <h1 id="home-title" class="kinetic-title" aria-label="A robot can drift. I wrote that down.">
+          <span class="headline-static" aria-hidden="true">A robot can <em>drift</em>. I wrote that down.</span>
+          <span class="headline-animated" aria-hidden="true"></span>
+        </h1>
         <p class="home-lede">I'm Fidan Allahverdiyeva, a first-year Computer Engineering student at ADA University in Baku. I learn by building and debugging: from transistor gates on a breadboard to a LEGO EV3 that had to follow a line.</p>
         <p>I love playing Sudoku, reading books and programming, and I spend time with the AI, Math and Cinema clubs at ADA.</p>
         <div class="home-actions">
@@ -45,6 +48,9 @@
           <img src="assets/img/profile.jpg" alt="Fidan Allahverdiyeva smiling for her profile photograph">
           <span class="photo-grain" aria-hidden="true"></span>
         </div>
+        <a class="button button-ink home-about-button" href="about.html">
+          About me <span class="home-about-arrow" aria-hidden="true">→</span>
+        </a>
       </figure>
       <aside class="home-index" aria-label="Notebook index">
         <p class="eyebrow">IN THIS NOTEBOOK</p>

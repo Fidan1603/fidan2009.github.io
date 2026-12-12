@@ -15,7 +15,7 @@ Open `index.html` directly in a browser, or serve this folder with any static fi
 - **Home** — a short introduction, a profile-image placeholder, and links to the project notes and game.
 - **About** — education, skills, clubs, languages, and a note about Fidan's AI engineering goal.
 - **Projects** — the three SITE 1101 builds: Logic Gates on a Breadboard, Hour of Code / Hour of AI, and the Line-Following Robot.
-- **Game resume** — *The Night Shift at the Library of Me*, with keyboard and touch movement, five numbered paper notes, a hidden robotics note, generated sound, and a plain-text alternative.
+- **Game resume** — *The Night Shift at the Library of Me*, with keyboard and touch movement, five numbered paper notes, a tucked-away note, generated sound, and a plain-text alternative.
 
 ## Structure
 
@@ -67,7 +67,7 @@ The profile and all three project photos are stored locally in `assets/img/` as 
 3. Added education, skills, activities, languages, and the volunteer-role follow-up note.
 4. Added write-ups for all three required SITE 1101 projects with local image placeholders.
 5. Built the pixel-art game scene, movement, collision, touch controls, and note dialogs.
-6. Added five sequential crumpled papers, the tucked-away robotics note, a tulip bouquet and CV reward, sound toggle, and plain accessible resume.
+6. Added five sequential crumpled papers, a tucked-away note, a tulip bouquet and CV reward, sound toggle, and plain accessible resume.
 7. Added responsive layouts, keyboard focus states, reduced-motion handling, and local link/image checks.
 8. Added this README, credits, and the factual draft CV.
 9. Rechecked local links, image fallbacks, fonts, PDF loading, the five-paper game route, and responsive layouts.
