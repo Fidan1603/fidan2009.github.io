@@ -469,17 +469,26 @@
     </div></div></section>`;
   }
 
-  function renderMemoryBoard(game, result = false) {
+  function renderMemoryBoard(game) {
     return game.cards.map((name, index) => {
-      const shown = result || game.matched.has(index) || game.openCards.includes(index);
+      const shown = game.matched.has(index) || game.openCards.includes(index);
       const classes = ["memory-card"];
       if (shown) classes.push("is-flipped");
-      if (result || game.matched.has(index)) classes.push("is-matched");
+      if (game.matched.has(index)) classes.push("is-matched");
       const face = `<span class="memory-card-inner"><span class="memory-card-back" aria-hidden="true">?</span><span class="memory-card-front" aria-hidden="true">${icons[name]}</span></span>`;
-      return result
-        ? `<div class="${classes.join(" ")} memory-result-card" role="img" aria-label="${name} card, face up">${face}</div>`
-        : `<button class="${classes.join(" ")}" type="button" data-memory-card="${index}" data-pair="${name}" aria-label="${shown ? `${name} card` : `Face-down card ${index + 1}`}">${face}</button>`;
+      return `<button class="${classes.join(" ")}" type="button" data-memory-card="${index}" data-pair="${name}" aria-label="${shown ? `${name} card` : `Face-down card ${index + 1}`}">${face}</button>`;
     }).join("");
+  }
+
+  function renderMemoryResultBoard(game) {
+    const cardNumbers = new Map();
+    const cards = game.cards.map((name) => {
+      const cardNumber = (cardNumbers.get(name) || 0) + 1;
+      cardNumbers.set(name, cardNumber);
+      const label = `${name[0].toUpperCase()}${name.slice(1)} matched card ${cardNumber} of 2`;
+      return `<div class="memory-result-card" role="listitem" aria-label="${label}">${icons[name]}</div>`;
+    }).join("");
+    return `<div class="memory-result-board" role="list" aria-label="Completed memory board">${cards}</div>`;
   }
 
   function renderMemory(paper, game) {
@@ -604,7 +613,7 @@ print("Hi " + name)</code></pre>
       resultMarkup = `<p class="result-metric">Moves: <strong>${game.moves}</strong> <span>/</span> Time: <strong>${formatTime(game.elapsedMs)}</strong></p>
         <div class="sudoku-board sudoku-result-board" role="grid" aria-label="Completed 4 by 4 Sudoku board">${renderSudokuBoard(game, true)}</div>`;
     } else if (game.kind === "memory") {
-      resultMarkup = `<p class="result-metric">Final moves: <strong>${game.moves}</strong></p><div class="memory-grid memory-result-grid">${renderMemoryBoard(game, true)}</div>`;
+      resultMarkup = `<p class="result-metric">Final moves: <strong>${game.moves}</strong></p>${renderMemoryResultBoard(game)}`;
     } else if (game.kind === "maze") {
       resultMarkup = `<p class="result-metric">Steps: <strong>${game.steps}</strong></p><div class="maze-result-board" role="img" aria-label="Complete hedge maze with the butterfly's route marked from the start to the flower">${renderMazeBoard(game, true)}</div>`;
     } else if (game.kind === "jigsaw") {
